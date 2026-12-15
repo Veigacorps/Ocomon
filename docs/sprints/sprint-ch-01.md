@@ -75,15 +75,19 @@ Notas internas e comentários sem mudança de etapa preservam a situação. O se
 
 Seguir o [guia de testes remotos](../../../7inova/docs/TESTES-REMOTOS.md) do 7inova. Executar compilação, formatação, análise estática, testes Rust, PostgreSQL e Chromium no servidor indicado, com base e portas isoladas para o ensaio. Registrar separadamente os testes técnicos, a demonstração aos usuários e a decisão de aceite.
 
-## Coordenação e ordem de execução
+## Quais sprints podem rodar em paralelo
 
-| Ordem | Trabalho e dependências | Como saber se pode avançar |
+**Concluir a CH-01 primeiro.** Após o aceite dos oito itens com duas empresas, CH-02, CH-03, CH-04 e CH-05 podem começar ao mesmo tempo.
+
+| Sprint | Em paralelo com | Dependências para começar e concluir |
 |---|---|---|
-| 1. Acesso e abertura | CH-01.1 a CH-01.3. Integrar o catálogo de operações, as funções e a navegação da [Sprint 9](../../../7inova/docs/sprints/sprint-09.md). Consumir as unidades e setores da [Sprint 19](../../../7inova/docs/sprints/sprint-19.md). | Um pedido aberto em A aparece na fila de A e em Meus chamados. Em B, a consulta pelo mesmo identificador não expõe o pedido. |
-| 2. Atendimento | CH-01.4 a CH-01.6. Usar o mesmo detalhe para solicitante e atendente, exibindo as ações permitidas em cada situação. | A equipe assume, pergunta e resolve. O solicitante consegue recusar a primeira solução e confirmar a segunda. |
-| 3. Verificação | CH-01.7 e CH-01.8. Implementar histórico e isolamento desde a primeira gravação e testar cada nova operação ao incluí-la. | As provas de concorrência, reinício, revogação e isolamento passam na mesma revisão demonstrada. |
+| **CH-01** Chamados | Ativação, permissões e testes | Conferir os recursos das Sprints 9 e 19 do 7inova usados pelo módulo. |
+| **CH-02** Filas e anexos | CH-03, CH-04 e CH-05 | Basta a CH-01 aceita, com chamados, permissões e interações. |
+| **CH-03** Prazos e gestão | CH-02, CH-04 e CH-05 | CH-01 para medir tempos na fila Suporte. Prazos por serviço ou prioridade aguardam os cadastros da CH-02. |
+| **CH-04** Canais | CH-02, CH-03 e CH-05 | CH-01 para mensagens de texto. O encaminhamento por serviço e os anexos aguardam as respectivas funções da CH-02. |
+| **CH-05** Ativos e avaliação | CH-02, CH-03 e CH-04 | CH-01 para avaliar o atendimento. Vincular equipamentos exige também o cadastro de ativos da empresa. |
 
-**Antes do piloto com empresas reais**, definir quem pode ativar o módulo, se a fila inicial será sempre Suporte e quem poderá encerrar quando o solicitante não responder. Até lá, aplicar as regras propostas somente no ensaio.
+**Exemplo.** Assim que a CH-02 entregar as filas e os serviços, a CH-04 pode testar o encaminhamento de e-mails. Só o teste de arquivos precisa esperar pelos anexos.
 
 ## Próximas entregas propostas
 
@@ -95,3 +99,23 @@ Seguir o [guia de testes remotos](../../../7inova/docs/TESTES-REMOTOS.md) do 7in
 | CH-05. Ativos e avaliação | Vincular o equipamento da empresa ao chamado e oferecer avaliação após o encerramento. |
 
 A importação de dados antigos do OcoMon depende de um levantamento próprio. A CH-01 usa dados fictícios e dispensa a migração do sistema de origem.
+
+## Ordem de execução dentro da CH-01
+
+**Na primeira etapa**, uma pessoa pode cuidar da ativação por empresa e outra das permissões. Em paralelo, preparar o histórico e os testes de isolamento. Combinar antes como identificar a empresa, o chamado, o responsável e cada mudança de situação.
+
+| Etapa | O que pode rodar junto | Quando avançar |
+|---|---|---|
+| 1. Acesso | **CH-01.1 e CH-01.2** em paralelo. Iniciar o registro de eventos da **CH-01.7** e preparar as duas empresas da **CH-01.8**. | A ativação e as permissões funcionam juntas. Uma empresa desativada recusa o acesso direto. A primeira gravação já pode ser auditada. |
+| 2. Abertura | **CH-01.3** após a etapa 1. Testar o histórico e o isolamento da abertura enquanto se prepara a tela da fila. | O mesmo protocolo aparece em Meus chamados e na fila de A. Repetir o envio não duplica o pedido. B não consegue consultá-lo. |
+| 3. Atribuição | **CH-01.4** após CH-01.3. Usar o pedido gravado para testar dois atendentes ao mesmo tempo. | Só um atendente assume. O outro vê o conflito. A fila e o histórico indicam o mesmo responsável. |
+| 4. Atendimento | **CH-01.5 e CH-01.6** em paralelo após CH-01.4. Uma frente cuida da conversa e a outra da solução, recusa e confirmação. | Reunir as duas partes no mesmo chamado. A nota interna fica restrita à equipe e a recusa preserva a conversa e a solução anterior. |
+| 5. Aceite | **CH-01.7 e CH-01.8** acompanham todas as etapas. Concluir as provas finais após integrar CH-01.1 a CH-01.6. | Demonstrar o percurso completo e as provas de concorrência, reinício, revogação e isolamento na mesma revisão. Registrar o aceite dos oito itens. |
+
+## Coordenação com o 7inova
+
+Conferir o catálogo de operações, as funções e a navegação da [Sprint 9](../../../7inova/docs/sprints/sprint-09.md) e as unidades e setores da [Sprint 19](../../../7inova/docs/sprints/sprint-19.md). Para iniciar a CH-01, basta verificar os recursos que ela usa dessas sprints, mesmo que outros itens continuem abertos.
+
+Para o trabalho simultâneo, reservar uma base de teste e portas próprias no servidor para cada equipe. Combinar a numeração das migrações, as rotas e as permissões compartilhadas antes de integrar as alterações.
+
+**Antes do piloto com empresas reais**, definir quem pode ativar o módulo, se a fila inicial será sempre Suporte e quem poderá encerrar quando o solicitante não responder. Até lá, aplicar as regras propostas somente no ensaio.
