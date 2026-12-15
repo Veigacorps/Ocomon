@@ -1,0 +1,2 @@
+# Bloqueia todo o acesso web aos arquivos deste diretório
+Require all denied

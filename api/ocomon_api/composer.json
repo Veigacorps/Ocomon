@@ -1,0 +1,52 @@
+{
+    "name": "flaviorib-dev/ocomon_api",
+    "description": "OcoMon api",
+    "type": "library",
+    "license": "GPLv3",
+    "authors": [
+        {
+            "name": "flaviorib-dev",
+            "email": "flaviorib@gmail.com"
+        }
+    ],
+    "minimum-stability": "dev",
+    "require": {
+        "phpmailer/phpmailer": "^6.9.1",
+        "coffeecode/router": "2.0.2",
+        "coffeecode/datalayer": "2.0.7",
+        "coffeecode/paginator": "2.0.*",
+        "firebase/php-jwt": "^5.2",
+        "greew/oauth2-azure-provider": "dev-main",
+        "league/oauth2-google": "dev-main",
+        "google/auth": "^1.21",
+        "ezyang/htmlpurifier": "dev-master",
+        "cweagans/composer-patches": "~2.0"
+    },
+    "extra": {
+        "patches": {
+            "coffeecode/datalayer": {
+                "Injeção de configuração dinâmica do DBConfig": "patches/datalayer-connect-config.patch",
+                "Correção no método update": "patches/datalayer-crudtrait.patch",
+                "Correção no método save": "patches/datalayer-datalayer.patch"
+            }
+        },
+        "enable-patching": true
+    },
+    "config": {
+        "vendor-dir":"vendor",
+        "platform": {
+            "php":"8.0"
+        },
+        "allow-plugins": {
+            "cweagans/composer-patches": true
+        }
+    },
+    "autoload": {
+        "files": [
+            "../../includes/functions/functions.php"
+        ],
+        "psr-4": {
+            "OcomonApi\\": "app"
+        }
+    }
+}

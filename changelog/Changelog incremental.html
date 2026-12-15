@@ -1,0 +1,1833 @@
+<html>
+
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+	<title>Changelog OcoMon 6.0</title>
+</head>
+<body>
+
+<h1 id="ocomon-6-x">OcoMon 6.x</h1>
+<p>Lançamento: Dezembro de 2024 (atualização mais recente: maio de 2025) - Versão anterior 5.0</p>
+<p>É possível ter uma ideia sobre algumas das novidades assistindo aos seguintes vídeos:</p>
+<ul>
+<li>Pré-filtros e abertura de chamados em nome de outros usuários: <a href="https://www.youtube.com/watch?v=6LqXcmNl2mg">acesse aqui</a></li>
+<li>Alocação de recursos e visão de projetos: <a href="https://youtu.be/J-vZY8dLWO8">acesse aqui</a></li>
+<li>Abertura de chamados em nome de outros usuários: <a href="https://www.youtube.com/watch?v=dlRh2dXtB7U">acesse aqui</a></li>
+<li>Vídeo sobre novidades diversas: <a href="https://www.youtube.com/watch?v=yyHKpQiW0fQ">acesse aqui</a></li>
+</ul>
+<h2 id="requisitos-da-vers-o">Requisitos da versão</h2>
+<ol>
+<li>Servidor <strong>Apache</strong>, <strong>MySQL</strong> a partir da versão 5.7 (Ou <strong>MariaDB</strong> a partir da versão 10.2), <strong>PHP</strong> a partir da <strong>versão 8.1</strong> com os seguintes módulos principais:
+ a) PDO, pdo_mysql, curl, gd, openssl, ldap, mbstring, iconv e fileinfo.</li>
+<li>Por ser uma aplicação web, qualquer sistema operacional é compatível. No entanto, a recomendação de utilização é para servidores Linux (independentemente da distribuição).</li>
+</ol>
+<h2 id="principais-macro-novidades">Principais macro-novidades</h2>
+<ul>
+<li><a href="https://ocomon.com.br/site/versao-6-novas-funcionalidades/">Publicação 1</a></li>
+<li><a href="https://ocomon.com.br/site/versao-6-novas-funcionalidades-parte-2/">Publicaçao 2</a></li>
+</ul>
+<h2 id="geral">Geral</h2>
+<h3 id="interface">Interface</h3>
+<p>Mudança no estilo dos botões dos menus laterais, gerando maior contraste e conforto visual.</p>
+<p>Agora as opções visitadas nos menus ficam marcadas, facilitando a identificação da opção corrente. Essa marcação é persistente mesmo alternando entre os menus superiores.</p>
+<p>Se a opção marcada estiver contida em um menu de pasta, o menu permanecerá aberto mesmo após acessar outro menu superior e então retornar.</p>
+<h3 id="central-de-notifica-es">Central de notificações</h3>
+<p>Agora há uma central de notificações para mensagens diversas do sistema. O ícone para as notificações está posicionado na barra principal do sistema ao lado do ícone de acesso às informações do perfil do usuário logado.</p>
+<p>São notificados diversos eventos no sistema, como:</p>
+<ul>
+<li>Interações com os chamados (notificação para solicitante e operador responsável);</li>
+<li>Avaliação do atendimento;</li>
+<li>Autorização ou recusa de atendimento em função do custo;</li>
+<li>Agendamento e Encaminhamento de chamados;</li>
+<li>Citação como operador partícipe em atendimentos (citado no ato do encerramento);</li>
+<li>Pendências relacionadas à avaliação de atendimento;</li>
+<li>Pendências relacionadas à assinatura de termo de compromisso;</li>
+<li>Citações ao usuário como autorizador de formulário de trânsito de ativos;</li>
+<li>Encerramento automático de chamados;</li>
+<li>Auto-avaliação de chamados;</li>
+<li>Etc..</li>
+</ul>
+<p>Por meio da central de notificações, é possível ter acesso rápido aos chamados envolvidos, proporcionando maior agilidade e praticidade nas operações relacionadas a estes.</p>
+<p>Algumas notificações só são marcadas como visualizadas após a pendência que gerou a notificação ser resolvida, como por exemplo:</p>
+<ul>
+<li>Necessidade de validar e avaliar o atendimento recebido (a notificação permanecerá até que o usuário valide e avalie o atendimento recebido);</li>
+<li>Necessidade de assinar um termo de compromisso (a notificação permanecerá até que o usuário assine o termo de compromisso);</li>
+</ul>
+<p>Notificações já visualizadas permanecem acessíveis em uma seção específica para esse fim, mantendo o histórico de notificações.</p>
+<h3 id="perfil-do-usu-rio">Perfil do usuário</h3>
+<p>No menu de acesso às informações do perfil, agora há novas informações disponíveis:</p>
+<ul>
+<li>Departamento: agora usuários podem ser vinculados a departamentos da organização;</li>
+<li>Assinatura: a assinatura não está relacionada a utilização de certificado digital. Na prática, é apenas um controle de aceite sobre as informações contidas nos termos de responsabilidade.</li>
+<li>Listagem de ativos alocados (caso existam);</li>
+<li>Termo de compromisso (caso exista);</li>
+</ul>
+<p>Também na tela de perfil, são exibidas informações sobre pendências de assinatura de termo de compromisso, caso existam.</p>
+<p>Por meio da tela de perfil o usuário agora pode:</p>
+<ul>
+<li><p>Definir/redefinir a assinatura:</p>
+<ul>
+<li>Será aberto um painel para que o usuário “desenhe”, de forma manuscrita, sua assinatura ou importe um arquivo de imagem. A assinatura é armazenada no sistema como uma imagem e poderá ser renderizada nos documentos (termos de responsabilidade) nos quais o usuário “concordar” com o seu conteúdo.</li>
+</ul>
+</li>
+<li><p>Visualizar/assinar o termo de compromisso;</p>
+</li>
+<li>Baixar o termo de compromisso</li>
+</ul>
+<h2 id="m-dulo-de-ocorr-ncias">Módulo de ocorrências</h2>
+<h3 id="menu-home">Menu Home</h3>
+<h4 id="fila-de-chamados">Fila de Chamados</h4>
+<p>Agora é possível acessar a &quot;Fila de Chamados&quot; diretamente neste menu, não precisando mudar para o menu &quot;Ocorrências&quot; (apenas para usuários com nível de operação/administração);</p>
+<h4 id="-reas-geridas">Áreas Geridas</h4>
+<p>Há uma nova seção &quot;Pendentes de autorização para atendimento&quot; que agrupa todos os chamados das áreas geridas que estão aguardando por autorização de custo. Só serão exibidos chamados cujo o custo é compatível com o limite de autorização de cada gerente de área.</p>
+<h3 id="menu-ocorr-ncias">Menu Ocorrências</h3>
+<h4 id="painel-de-custos">Painel de custos</h4>
+<p>Novo <em>dashboard</em> específico para controle de custos dos chamados. Esse painel só será exibido se as configurações relacionadas a &quot;Custo dos chamados&quot; (<em>Configurações gerais -&gt; Confgurações básicas -&gt; Custo dos chamados</em>) estiverem realizadas;</p>
+<p>Os cards superiores do painel são fixos, no entanto, os cards laterais dependem de configuração para definição de que tipos de solicitações devem ser monitoradas. Essas configurações são feitas diretamente na seção de administração de tipos de solicitações.</p>
+<p>Ao definir um tipo de solicitação para ter um card no painel de custos, automaticamente também será criado um gráfico para o tipo de solicitação.</p>
+<h4 id="abrir-chamado">Abrir Chamado</h4>
+<p>O processo de abertura de chamados sofreu algumas mudanças importantes como:</p>
+<ul>
+<li><p>Possibilidade de abrir um chamado em nome de outro usuário;
+  Quando o chamado for aberto em nome de outro usuário, o usuário marcado como solicitante terá acesso ao chamado e receberá todas as notificações relacionadas ao chamado como se ele mesmo tivesse registrado o chamado no sistema.</p>
+</li>
+<li><p>Possibilidade de solicitar que o solicitante selecione as categorias a fim de filtrar os tipos de solicitações possíveis. Essa configuração deve ser realizada via menu de administração.</p>
+</li>
+<li><p>Os dados de identificação do solicitante são automaticamente preenchidos (ou recuperados em memória quando os campos não estão disponíveis no formulário) no formulário de abertura.</p>
+</li>
+</ul>
+<h4 id="filtro-avan-ado">Filtro avançado</h4>
+<p>Foram criadas algumas novas opções de filtro:</p>
+<ul>
+<li>Apenas auto-encerrados por inatividade: no filtro &quot;Data máxima de encerramento&quot; agora há a possibilidade de definir que a busca deverá considerar apenas os chamados que foram auto-encerrados em função de inatividade (nova opção de configuração nas configurações básicas);</li>
+<li>Área solicitante: agora é possível filtrar pela área solicitante e não apenas pela área de atendimento;</li>
+<li>Status de autorização: opção relacionada à autorização de custo dos chamados;</li>
+<li>Recursos alocáveis: possibilita que o filtro considere chamados com recursos em específico;</li>
+</ul>
+<p>Novas colunas retornadas da consulta:</p>
+<ul>
+<li>Recursos</li>
+<li>Status de autorização</li>
+</ul>
+<h4 id="solu-es">Soluções</h4>
+<p>A busca textual em chamados concluídos foi otimizada (adicionados índices <code>fulltext</code>) e agora também possui a possibilidade de considerar chamados ainda não concluídos no sistema. Também é possível definir termos de exclusão para a consulta.</p>
+<h4 id="relat-rios-diversos">Relatórios diversos</h4>
+<ul>
+<li><p><strong>Atendimentos e participações por operadores (quantitativos)</strong>: esse relatório foi aprimorado para trazer as informações de forma mais clara, separando os contextos de cada agrupamento de situações possíveis para participações em chamados:</p>
+<ul>
+<li>Operadores diretos</li>
+<li>Operadores principais via encaminhamento</li>
+<li>Operadores auxiliares via encaminhamento</li>
+<li>Operadores participantes com períodos de atendimento</li>
+<li>Participantes via fila direta</li>
+<li>Total de participações não cumulativas</li>
+</ul>
+</li>
+<li><p><strong>Categorias de tipos de solicitações</strong>: este relatório agora permite a exportação para PDF, CSV e Excel. Além disso, como o sistema agora suporte até 6 agrupamentos de categorias (antes eram apenas 3) estes são exibidos como opções de filtro e também são segmentados no resultado da consulta.</p>
+</li>
+<li><p><strong>Mudanças de Status</strong>: novo relatório que traz informações sobre o histórico de mudanças de status de todos os chamados considerados na pesquisa.</p>
+</li>
+<li><p><strong>Encerramento por técnico (responsável)</strong>: esse relatório foi <strong>removido</strong> pois a sua função foi absorvida pelo relatório de &quot;Atendimentos e participações por operadores (quantitativos)&quot;. </p>
+</li>
+<li><p><strong>Recursos alocados</strong>: novo relatório que traz quantitativos e agrupamentos por categoria dos tipos de recursos alocados nos chamados do período. É possível filtrar por algum recurso em específico.</p>
+</li>
+<li><p><strong>Relatório por campo customizado</strong>: novo relatório capaz de trazer informações agrupadas por campos customizados. É possível definir um campo específico para ser considerado no agrupamento das informações.</p>
+</li>
+<li><p><strong>Tempos de atendimento por chamados</strong>: novo relatório que traz as informações sobre os tempos de atendimento dos chamados. As informações são calculadas considerando contextos específicos: <strong>tempo fornecido</strong>, <strong>tempo em fila direta</strong> (filtrado e absoluto).</p>
+</li>
+<li><p><strong>Tempos de atendimento por operadores</strong>: novo relatório que traz informações sobre os tempos de atendimento por operadores. São considerados tanto o contexto sobre o tempo em que os chamados ficam na fila direta dos operadores quanto o contexto dos tempos informados manualmente no ato da conclusão do atendimento. É possível filtrar por operadores específicos.</p>
+</li>
+</ul>
+<h3 id="tela-de-detalhes-dos-chamados">Tela de detalhes dos chamados</h3>
+<ul>
+<li>Opção &quot;<strong>Recursos</strong>&quot;: para chamados não concluídos, há a possibilidade de vincular recursos (cadastrados via módulo de inventário) aos chamados. A listagem de recursos de cada chamado aparecerá nas informações sobre o chamado.</li>
+<li>A abertura de <strong>sub-chamados</strong> agora gera vínculos que podem ser visualizados de forma consolidada como um <strong>projeto</strong>, agrupando as informações relacionadas a todos os chamados relacionados entre si.<ul>
+<li>Sempre que for aberto um primeiro sub-chamado, este sub-chamado exibirá a opção &quot;<strong>Projeto</strong>&quot; com a possibilidade de &quot;<strong>Definir projeto</strong>&quot;. Ao dar um nome e uma descrição para o projeto será possível visualizar as informações consolidadas de todos os chamados envolvidos. </li>
+</ul>
+</li>
+<li>O campo de &quot;<strong>Descrição</strong>&quot; aparece com maior destaque, podendo ser posicionado no topo, no meio ou no final do formulário (definição realizada nas configurações básicas do sistema);</li>
+<li>Os status dos chamados agora aparecem como um <em>badge</em>, com o destaque definido nas configurações de tipos de status;</li>
+<li>Para os casos aplicáveis, haverá também a informação sobre o &quot;<strong>Status de autorização</strong>&quot;, bem como a opção &quot;<strong>Autorizar ou rejeitar</strong>&quot; (quando aplicável).</li>
+<li>Chamados com status de autorização &quot;<strong>Aguardando autorização</strong>&quot; não poderão ser concluídos no sistema.</li>
+<li>A informação sobre as <strong>categorias do tipo de solicitação</strong> agora aparecem na forma &quot;agrupamento: categoria&quot;, facilitando o entendimento sobre as classificações do tipo de solicitação.</li>
+<li>Para os casos aplicáveis, haverá o botão de definição de custo para o chamado.</li>
+<li>Para os casos aplicáveis, haverá o botão &quot;<strong>Solicitar retorno</strong>&quot;. Nestes casos, o solicitante será informado que precisar interagir com o chamado, caso contrário, o chamado será encerrado de forma automática no sistema.</li>
+<li>A listagem de comentários agora permite <strong>filtro de busca</strong> e ordenação direta por qualquer das colunas;</li>
+</ul>
+<h3 id="tela-de-encerramento-dos-chamados">Tela de encerramento dos chamados</h3>
+<p>Agora há a opção de adicionar operadores e períodos de atendimento relacionados ao chamado que está sendo concluído. Podem ser adicionados <strong>múltiplos períodos</strong> (desde que não sejam sobrepostos entre si para o mesmo operador) de atendimento para um mesmo operador. <strong>Múltiplos operadores</strong> podem ser adicionados. </p>
+<h3 id="abertura-de-chamados-por-e-mail">Abertura de chamados por e-mail</h3>
+<p>A funcionalidade de abertura de chamados por e-mail foi aprimorada recebendo as seguintes melhorias:</p>
+<ul>
+<li><p>Agora arquivos anexos nas mensagens de e-mail são adicionados aos chamados (apenas os tipos de arquivos permitidos nas configurações de sistema);</p>
+</li>
+<li><p>Caso o solicitante responda à própria mensagem que originou o chamado, essa resposta entrará como um novo comentário no chamado (apenas para chamados não concluídos no sistema), inclusive com novos anexos, caso existam.</p>
+<ul>
+<li>Caso o endereço configurado para receber abertura de chamados seja o mesmo endereço configurado para os envios de mensagens do sistema, será possível adicionar informações ao chamados a partir da resposta às mensagens enviadas pelo sistema (desde que sejam mensagens relacionadas a chamados);</li>
+</ul>
+</li>
+<li><p>Agora o sistema é capaz de identificar informações do solicitante, caso seja um endereço cadastrado. As seguintes informações são identificadas e registradas nos chamados:</p>
+<ul>
+<li>Nome de usuário</li>
+<li>Departamento;</li>
+<li>Número de telefone;</li>
+<li>Cliente</li>
+<li>Área solicitante;</li>
+</ul>
+</li>
+<li><p>Ao abrir chamado por e-mail, caso o domínio esteja relacionado a algum cliente, ele será considerado, de acordo com a seguinte precedência de classificação: cliente do usuário &gt; Cliente do Domínio &gt; cliente da configuração de abertura de chamados por e-mail;</p>
+</li>
+<li><p>Via configuração, é possível definir que apenas endereços cadastrados no sistema possam abrir chamados via e-mail;</p>
+</li>
+<li><p>Nesta versão, é possível configurar contas do <strong>Office365</strong> com autenticação via <strong>OAuth</strong> para obtenção das mensagens. Verifique a seção de configuração para abertura de chamados por e-mail.</p>
+</li>
+</ul>
+<h2 id="m-dulo-de-invent-rio">Módulo de inventário</h2>
+<h3 id="calend-rio-de-garantias">Calendário de garantias</h3>
+<p>Nova opção para exibir os vencimentos de garantias de ativos que tenham cadastro com data da compra e tempo de garantia;</p>
+<h3 id="menu-consultas">Menu: Consultas</h3>
+<h4 id="se-o-de-filtro-avan-ado-para-ativos">Seção de Filtro avançado para ativos</h4>
+<p>Adicionados mais dois campos de filtro:</p>
+<ul>
+<li>Usuário: busca considerando o usuário para qual os ativos estejam alocados;</li>
+<li>Ativos ou recursos: busca que distingue entre ativos ou recursos;</li>
+</ul>
+<p>Adicionada a coluna &quot;Alocado para&quot; no retorno do filtro avançado;</p>
+<p>Agora há a opção de <strong>remoção de ativos em lote</strong>. Essa opção estará disponível para usuários com nível de administração a partir do resultado do filtro avançado.</p>
+<h4 id="hist-rico-de-aloca-o-por-ativo">Histórico de alocação por ativo</h4>
+<p>Nova seção: Traz a listagem de usuários que já tiveram o ativo alocado;</p>
+<h4 id="hist-rico-de-aloca-o-por-usu-rio">Histórico de alocação por usuário</h4>
+<p>Nova seção: Traz a listagem de ativos que já estiveram alocados para o usuário;</p>
+<h3 id="menu-ativos-de-invent-rio">Menu: Ativos de inventário</h3>
+<h4 id="-rvore-de-ativos-e-recursos-aloc-veis">Árvore de ativos e recursos alocáveis</h4>
+<p>A árvore de ativos foi ajustada para trazer informações tanto de ativos quanto de recursos alocáveis em chamados:
+Foram criados dois novos filtros:</p>
+<ul>
+<li>Disponibilidade: filtra com base na disponibilidade do ativo. Se estiver alocado para algum usuário o ativo será considerando &quot;Em uso&quot;;</li>
+<li>Ativos e Recursos: filtra considerando se a pesquisa será por &quot;Apenas ativos&quot;, &quot;Apenas recursos&quot; ou &quot;Ativos e Recursos&quot;;</li>
+</ul>
+<h4 id="cadastro-de-ativos-recursos">Cadastro de Ativos / Recursos</h4>
+<p>O mesmo processo de cadastro é responsável também por cadastrar recursos alocáveis em chamados. </p>
+<ul>
+<li>Ao inserir um novo registro, há a opção de definir se o cadastro é para um ativo ou para um recurso.</li>
+<li>Caso o cadastro seja para um ativo, haverá a possibilidade de definir a quantidade (desde que habilitado o cadastro em lote nas configurações de sistema);</li>
+<li>Para cadastro em lote as etiquetas dos ativos poderão ser fornecidas via arquivo de texto (txt ou csv), ou digitadas diretamente na caixa de texto para esse fim. Também é possível gerar automaticamente uma numeração virtual para as etiquetas onde é possível definir um prefixo base que será incorporado a todas numerações geradas.</li>
+<li>Ainda para o cadastro em lote, os números de série também podem ser carregados de um arquivo texto (txt ou csv) ou digitados diretamente na caixa de texto para esse fim.</li>
+</ul>
+<h4 id="tipos-de-ativos">Tipos de ativos</h4>
+<p>Agora há duas novas opções a serem definidas:</p>
+<ul>
+<li>&quot;Pode ser um recurso alocável em chamados&quot;: se for marcada como &quot;Sim&quot;, o tipo de ativo será considerado para ser alocado como recurso em chamados;<ul>
+<li><strong>Obs</strong>: Na versão 5, essa opção existia com vínculo nas categorias dos tipos de ativos, no entanto, sem efeito prático;</li>
+</ul>
+</li>
+<li>&quot;Digital&quot;: Se for marcado como &quot;Sim&quot;, o tipo de ativo será considerado &quot;não físico&quot;, como softwares, licenças, certificados, etc..<ul>
+<li><strong>Obs</strong>: Na versão 5, essa opção existia com vínculo nas categorias dos tipos de ativos. Caso você tenha criado categorias marcando essa opção, recomendo que revise e porte as ativos correspondentes utilizando a configuração de &quot;Digital&quot; para o tipo de ativo e não mais para a categoria.</li>
+</ul>
+</li>
+</ul>
+<h3 id="menu-softwares">Menu: Softwares</h3>
+<p>Todos os itens dentro deste menu estão marcados para serem <strong>descontinuados</strong>. A recomendação é utilizar o cadastro de ativos para também cadastrar e gerenciar softwares (criando um tipos marcados como &quot;Digital&quot;);</p>
+<h3 id="menu-diversos">Menu: Diversos</h3>
+<h4 id="categorias-de-ativos">Categorias de ativos</h4>
+<p>As opções &quot;Digital&quot; e &quot;Recurso alocável&quot; não existem mais. Essas opções agora são definidas diretamente nos &quot;<strong>Tipos de ativos</strong>&quot;.</p>
+<h3 id="tela-de-detalhes-dos-ativos">Tela de detalhes dos ativos</h3>
+<p>Houve pequenas modificações na tela de informações detalhadas sobre o ativo:</p>
+<ul>
+<li><p>A opção &quot;<strong>Termo</strong>&quot; (termo de compromisso), não existe mais na barra de opções. Essa funcionalidade agora está relacionada à alocação de ativos a usuários e está acessível diretamente na seção de administração de usuários;</p>
+</li>
+<li><p>A opção &quot;Trânsito&quot; foi reformulada, e agora permite a inclusão de múltiplos ativos em um único formulário. Além disso:</p>
+<ul>
+<li>É possível selecionar o modelo do formulário (de acordo com o cliente e unidade);</li>
+<li>O usuário que for marcado como autorizador receberá notificação tanto por e-mail quanto pela nova central de notificações do sistema;</li>
+<li>Agora todos os formulários de trânsito gerados ficam gravados no sistema, mantendo seu histórico de trânsito.</li>
+</ul>
+</li>
+<li><p>Há uma nova informação: &quot;<strong>Alocado para</strong>&quot;, que indica o nome do usuário para qual o ativo está alocado. Caso o ativo não esteja alocado, haverá um botão para realizar a alocação.</p>
+</li>
+<li><p>Há uma nova informação: &quot;<strong>Disponibilidade</strong>&quot;, relacionada ao ativo estar alocado ou disponível para alocação;</p>
+</li>
+<li><p>A seção &quot;Dados complementares - Sistemas&quot; traz todos os tipos de ativos marcados como &quot;digital&quot; e que estejam vinculados ao ativo visualizado;</p>
+</li>
+</ul>
+<h3 id="corre-es">Correções</h3>
+<h2 id="m-dulo-de-administra-o">Módulo de administração</h2>
+<h3 id="menu-de-configura-es-gerais">Menu de Configurações gerais</h3>
+<h4 id="se-o-de-configura-es-b-sicas">Seção de Configurações básicas</h4>
+<ul>
+<li><p>Nova opção para ocultar do menu as opções descontinuadas;</p>
+</li>
+<li><p>Nova seção de configurações relacionadas à abertura de chamados:</p>
+<ul>
+<li><p>Configuração de Pré-filtros que podem ser apresentados no momento da abertura dos chamados: </p>
+<ul>
+<li>O funcionamento desta funcionalidade foi explicado aqui: <a href="https://www.youtube.com/watch?v=6LqXcmNl2mg">https://www.youtube.com/watch?v=6LqXcmNl2mg</a></li>
+<li><strong>Importante</strong>: quando os pré-filtros estiverem habilitados, apenas tipos de solicitações que possuam categorias definidas em cada um dos pré-filtros ficarão disponíveis para serem selecionadas no ato da abertura do chamado;</li>
+<li>É possível sobrescrever a configuração geral de pré-filtros via configuração específica nas áreas de atendimento;</li>
+</ul>
+</li>
+<li><p>Definição sobre a possibilidade de usuários de nível &quot;somente-abertura&quot; abrirem chamados em nome de outros usuários: nessa versão é possível que os usuários que registram o chamado no sistema definam/selecionem o usuário solicitante. Por padrão, apenas usuários com nível de operação ou administração podem abrir chamados em nome de outros usuários. Essa configuração permite habilitar essa possibilidade também para usuários básicos, nesses casos no entanto, apenas para usuários do mesmo departamento do usuário que estiver registrando o chamado.</p>
+</li>
+</ul>
+</li>
+<li><p>Nova seção de configurações relacionadas ao &quot;<strong>auto-encerramento</strong>&quot; de chamados por &quot;inatividade&quot;:
+  Essa funcionalidade possibilita o auto-encerramento de chamados que estejam com determinado status e que não recebam interações com o solicitante dentro de um prazo definido. </p>
+<p>  Por meio dessa seção é possível:</p>
+<ul>
+<li>Definir o(s) status a ser(em) monitorado(s);</li>
+<li>Definir qual será o status que o chamado assumirá quando a partir de retorno do solicitante;</li>
+<li>Prazo limite para o retorno do solicitante antes que o chamado seja auto-encerrado;</li>
+<li><p>Avaliação automática que o chamado receberá nos casos de auto-encerramento;</p>
+<p><strong>Importante</strong>: para que essa funcionalidade tenha efeito, é necessário que o serviço esteja configurado no agendador de tarefas do servidor web (vide documentação de instalação/atualização);</p>
+</li>
+</ul>
+</li>
+<li><p>Nova seção para configurações relacionadas a <strong>custos dos chamados</strong>:
+  Agora é possível definir custos para chamados. Para esse funcionamento é necessário definir um campo personalizado para esse fim.</p>
+<p>  Nessa seção é possível selecionar:</p>
+<ul>
+<li>Campo customizado para definição de custo (criado previamente);</li>
+<li>Status para chamados aguardando autorização sobre o custo;</li>
+<li>Status para chamados com custo autorizado;</li>
+<li>Status para chamados com custo recusado;</li>
+<li>Status para chamados com custo atualizado;</li>
+</ul>
+</li>
+<li><p>O <strong>upload de arquivos</strong> agora aceita configuração até 20MB;</p>
+</li>
+<li><p>Adicionado o suporte para upload de arquivos do tipo wav;</p>
+</li>
+<li><p>Nova seção &quot;Diversos&quot;, com a opção de definir o <strong>posicionamento do campo &quot;descrição&quot;</strong> na tela de detalhes dos chamados;</p>
+</li>
+<li><p>Nova seção para configuração da quantidade máxima de ativos que podem ser cadastrados de uma única vez:
+  Agora é possível cadastrar múltiplos ativos no módulo de inventário de uma única vez. Essa configuração define a quantidade máxima permitida.</p>
+</li>
+<li><p>Nova seção para configurações relacionadas a <strong>alocação de ativos a usuários</strong>: </p>
+<ul>
+<li><p>Configuração sobre a possibilidade de alocação cruzada (entre diferentes clientes):
+  Essa configuração define se um ativo de um cliente poderá ser alocado para um usuário de outro cliente. É possível permitir esse tipo de alocação entre diferente clientes apenas para usuários com nível de operação.</p>
+</li>
+<li><p>Configuração para definição do departamento que será atribuído aos ativos sempre que o usuário vinculado a estes for desabilitado no sistema;</p>
+</li>
+</ul>
+</li>
+</ul>
+<h4 id="se-o-de-configura-es-estendidas">Seção de Configurações estendidas</h4>
+<ul>
+<li><p>Nova opção de autenticação SSO via OpenID Connect (experimental - testado apenas com servidor de identidade utilizando o KeyCloak);
+  <strong>Importante</strong>: a aplicação precisa estar devidamente configurada no servidor de identidade.</p>
+</li>
+<li><p>Nova opção para limitar a abertura de chamados por e-mail a apenas endereços registrados no sistema;</p>
+</li>
+<li><p>Nova possibilidade de autenticação OAuth para acesso IMAP em contas do Office365;
+  <strong>Importante</strong>: é necessário que as devidas configurações estejam completas no console de administração da plataforma Azure/Entra;</p>
+</li>
+</ul>
+<h4 id="e-mail-mensagens-padr-o">E-mail - Mensagens padrão</h4>
+<p>Novos eventos criados no sistema:</p>
+<ul>
+<li><strong>Encerramento automático</strong>: mensagem enviada para o solicitante quando o chamado for encerrado de forma automática de acordo com as configurações de encerramento automático por inatividade;</li>
+<li><strong>Formulário de trânsito</strong>: email para o usuário autorizador quando for gerado novo formulário de trânsito;</li>
+<li><strong>Serviço não autorizado</strong>: mensagem para o operador responsável pelo chamado (caso o chamado esteja em fila direta) ou para a área responsável (caso o chamado esteja na fila aberta);</li>
+<li><strong>Solicitação de autorização</strong>: mensagem para os autorizadores de custo solicitando autorização para o atendimento do chamado;</li>
+<li><strong>Solicitação de retorno do solicitante</strong>: mensagem enviada para o solicitante do chamado durante o processo de solicitação de retorno;</li>
+<li><strong>Termo de compromisso</strong>: mensagem para o usuário quando for gerado novo termo de compromisso pra ele;</li>
+<li><p><strong>Vinculação de ativos</strong>: mensagem para o usuário quando forem vinculados ou removidos ativos sob sua responsabilidade.</p>
+<h4 id="se-o-de-reas-de-atendimento">Seção de Áreas de atendimento</h4>
+</li>
+<li><p>Nova seção para definição de configurações próprias para a utilização de pré-filtros na abertura de chamados.
+  Quando habilitada a utilização de configurações próprias para área, essa configuração de pré-filtros utilizados (ou não utilizados) irá sobrepor a configuração existente no menu de administração.</p>
+</li>
+</ul>
+<h3 id="menu-de-ocorr-ncias">Menu de Ocorrências</h3>
+<h4 id="se-o-de-tipos-de-solicita-es">Seção de Tipos de Solicitações</h4>
+<p>Foi adicionado suporte a mais 3 agrupamentos de categorias. Agora podem existir até 6 agrupamentos (independentes entre si) de categorias para cada tipo de solicitação.</p>
+<ul>
+<li>Nova opção de configuração sobre a necessidade do tipo de solicitação precisar de autorização de custo para ser processada;</li>
+<li>Nova opção de configuração sobre a exibição do tipo de solicitação no novo painel de controle de custos;</li>
+</ul>
+<h4 id="se-o-de-rvore-de-tipos-de-solicita-es">Seção de Árvore de tipos de solicitações</h4>
+<p>Nova funcionalidade: Agora é possível ter uma visão agrupada e hierárquica dos tipos de solicitação a partir de definição de filtros de agrupamentos de categorias;</p>
+<p>Uma informação relevante na listagem é a coluna referente a roteiros de atendimento, facilitando a visão sobre que tipos de solicitações têm roteiros associados.</p>
+<p>É possível limitar a listagem de tipos de solicitações a apenas tipos de solicitações que tenham roteiros associados.</p>
+<p>É possível editar as informações dos tipos de solicitações diretamente por meio da exibição em árvore.</p>
+<h4 id="se-o-de-tipos-de-status">Seção de Tipos de Status</h4>
+<p>Agora é possível definir cor de fundo e cor da fonte de cada status. Dessa forma, estes poderão ser exibidos como rótulos, com destaques específicos, nas filas de chamados e na tela de detalhes de cada chamado, criando uma <strong>identidade visual</strong> nas listagens onde os status são exibidos;</p>
+<h3 id="menu-de-invent-rio">Menu de Inventário</h3>
+<blockquote>
+<p>A opção de Termos de Responsabilidade foi movida para o menu de Clientes.</p>
+</blockquote>
+<h3 id="menu-de-clientes">Menu de Clientes</h3>
+<h4 id="se-o-de-clientes">Seção de Clientes</h4>
+<p>Agora há a possibilidade de definir a unidade sede. A partir desta definição, o endereço da unidade sede passa a ser exibido como sendo o endereço do cliente, sobrescrevendo as antigas informações de endereço não estruturadas que eram fornecidas diretamente em uma área de texto do formulário.</p>
+<p>Novo campo para Domínio do cliente: esse campo poderá ser utilizado como filtro para distribuição de chamados abertos por e-mail. Desta forma o sistema poderá identificar o cliente a partir do domínio do endereço de e-mail que originou o chamado.</p>
+<h4 id="se-o-de-unidades">Seção de Unidades</h4>
+<p>As unidades agora suportam informações de endereçamento. Os dados podem ser preenchidos manualmente ou carregados a partir do CEP fornecido.</p>
+<p>Também há um novo campo para informações complementares.</p>
+<h4 id="se-o-de-termos-de-responsabilidade">Seção de Termos de Responsabilidade</h4>
+<p>Os termos de responsabilidade foram redesenhados para permitirem maior flexibilidade tanto no conteúdo quanto na forma de apresentação. Além disso, agora os termos de compromisso são salvos no sistema, mantendo um histórico tanto de alocação quanto de trânsito de ativos;  </p>
+<p>Agora podem ser confeccionados termos específicos para cada cliente e unidade cadastrados.</p>
+<p>Os termos de compromisso poderão ser gerados sempre que existir uma alocação de ativo(s) a algum usuário;</p>
+<p>Os formulários de trânsito agora suportam múltiplos ativos;</p>
+<h3 id="se-o-de-usu-rios">Seção de usuários</h3>
+<ul>
+<li>Novo filtro para listagem de usuários com base nos respectivos termos de compromisso;</li>
+<li>Agora é possível vincular os usuários a departamentos;</li>
+<li><p>Agora é possível alocar ativos a usuários:</p>
+<ul>
+<li>Por meio da tela de informações(edição) de cada usuário, é possível visualizar todos os ativos alocados para o usuário;</li>
+<li>Para usuários que tenham ativos alocados, é possível gerar e baixar os termos de compromisso;</li>
+</ul>
+</li>
+<li><p>Para usuários marcados como &quot;Gerente de área&quot;, é possível definir um valor limite para que estes possam aprovar custos de chamados para as áreas sob sua responsabilidade;</p>
+</li>
+<li>A edição das informações de usuários agora é feita por meio de uma janela modal, mantendo o filtro de pesquisa na janela principal.</li>
+</ul>
+<h3 id="api">API</h3>
+<p>A API agora suporta o envio de arquivos na abertura de chamados;
+Também foi desenvolvido um novo <em>endpoint</em> para inclusão de comentários nos chamados (com suporte a envio de arquivos).</p>
+<p>Agora é possível informar, via API, quem é o solicitante do chamado: <code>requester</code>. Antes o sistema definia o solicitante como sendo o usuário da API. Agora o usuário da API aparece como sendo o autor do processo: <code>registration_operator</code>;</p>
+<p>Consulte a documentação no site, na seção de <strong>Integração</strong>.</p>
+<h2 id="ajustes-diversos-e-corre-es">Ajustes diversos e correções</h2>
+<ul>
+<li><p>No retorno do filtro avançado (ocorrências e inventário), no gerenciamento de colunas, agora há uma <em>tooltip</em> com o nome inteiro de cada coluna (ao passar o mouse sobre cada coluna da listagem de 4 colunas). Antes as colunas ficavam com o nome truncado e não era possível saber qual era o nome completo;</p>
+</li>
+<li><p>No retorno do filtro avançado, a coluna &quot;Aberto por&quot; foi renomeada para &quot;Solicitante&quot;;</p>
+</li>
+<li><p>Desenvolvido um sistema de logs para auditoria de ações de usuários no sistema: no momento aplicado apenas para eventos de exclusão de ativos;</p>
+</li>
+<li><p>Melhorias na estrutura de estilos e no arquivo de versão para facilitar a mudança de identidade visual;</p>
+</li>
+<li><p>Otimizações nas consultas relacionadas às listagens de chamados tanto na aba <strong>Home</strong> quanto na aba <strong>Ocorrências</strong>.</p>
+</li>
+<li><p>Na tela de agendamento do chamado, a opção de marcar a primeira resposta não estava funcionando quando não se selecionava um operador para o encaminhamento;</p>
+</li>
+<li><p>Em alguns contextos o controle de obrigatoriedade para o campo unidade na edição e encerramento não estava funcionando;</p>
+</li>
+<li><p>Correções diversas relacionadas a funções marcadas como descontinuadas para as próximas versões do PHP;</p>
+</li>
+<li><p>Desenvolvido um controle mais completo e preciso para não permitir a visualização de chamados que não estejam dentro das áreas que o usuário faça parte;</p>
+</li>
+<li><p>Havia um bug que inviabilizava a abertura de chamados por e-mail caso a versão do PHP fosse igual ou superior à versão 8.1;</p>
+</li>
+<li><p>Em alguns contextos, havia um bug que gerava erro ao tentar vincular um ativo como filho de outro ativo;</p>
+</li>
+<li><p>Agora, ao editar as configurações estendidas, o token (API) para o usuário definido só será atualizado caso o usuário seja alterado. Antes, o token sempre era atualizado independentemente do que fosse alterado.</p>
+</li>
+<li><p>Ao adicionar operadores auxiliares em um chamado (por meio do Agendamento / encaminhamento), agora o sistema dispara uma notificação para cada operador auxiliar (os operadores responsáveis já recebiam a notificação);</p>
+</li>
+<li><p>Otimizações e correções de bugs no painel de controle;</p>
+</li>
+<li><p>Adicionada mensagem informativa sobre a descontinuidade de todas as funções do menu &quot;Softwares&quot; no módulo de inventário;</p>
+</li>
+<li><p>Correção de bug na edição de departamentos quando não era definida a unidade. Além disso, agora a seleção de unidade traz o <em>subtext</em> informando o respectivo cliente;</p>
+</li>
+<li><p>Melhorias na tela de seleção de tipo de solicitação na abertura de chamados. Adicionado melhor controle das mensagens possíveis e melhor formatação - também é exibida a informação caso o tipo de solicitação precisar de autorização;</p>
+</li>
+<li><p>Agora, ao desabilitar algum usuário, as informações sobre a área primária não são perdidas;</p>
+</li>
+<li><p>Correção do bug que permitia que roteiros ficassem orfãos de tipos de solicitações;</p>
+</li>
+<li><p>E diversos outros ajustes e correções menores..</p>
+</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	<h1>OcoMon 5.0x</h1>
+<p>Lançamento oficial no final de Junho de 2023</p>
+<p>Versão anterior: 4.0.x</p>
+<p>É possível ter uma ideia sobre algumas das novidades assistindo aos seguintes vídeos:</p>
+<ul>
+<li>Vídeo 1: <a href="https://www.youtube.com/watch?v=sKmXUgIWQv4">https://www.youtube.com/watch?v=sKmXUgIWQv4</a></li>
+<li>Vídeo 2: <a href="https://www.youtube.com/watch?v=x_avzu8G-F4">https://www.youtube.com/watch?v=x_avzu8G-F4</a></li>
+<li>Vídeo 3: <a href="https://www.youtube.com/watch?v=c1ZdWIu5Vm0">https://www.youtube.com/watch?v=c1ZdWIu5Vm0</a></li>
+<li>Vídeo 4: <a href="https://www.youtube.com/watch?v=OLntu6B0sLo">https://www.youtube.com/watch?v=OLntu6B0sLo</a></li>
+</ul>
+<h2>Instruções:</h2>
+<h3>Importante:</h3>
+<p>Para permitir a auto aprovação e avaliação automática dos atendimentos é necessário adicionar a seguinte linha no crontab:</p>
+<pre><code>    * * * * * /usr/local/bin/php /var/www/html/ocomon-root-dir/ocomon/service/update_auto_approval.php
+    
+</code></pre>
+<p>Onde:</p>
+<pre><code>&quot;/usr/local/bin/php&quot; é o caminho para o executável do PHP (altere de acordo com o seu ambiente)
+
+&quot;/var/www/html/ocomon-root-dir/ocomon/service/update_auto_approval.php&quot; é o caminho para o script que faz a verificação (altere de acordo com o seu ambiente)
+</code></pre>
+<h2>Requisitos da versão</h2>
+<ul>
+<li>MySQL a partir da versão 5.6 (Ou MariaDB a partir da versão 10.2)</li>
+<li>PHP a partir da versão 7.4
+<ul>
+<li>Módulos do PHP: PDO, pdo_mysql, curl, gd, openssl, ldap, mbstring</li>
+</ul>
+</li>
+</ul>
+<h2>Principais macro novidades</h2>
+<ul>
+<li>Criação da entidade de Cliente;</li>
+<li>Formulários dinâmicos para abertura de chamados;</li>
+<li>Aprovação/Rejeição e avaliação dos atendimentos;</li>
+<li>Gerência de múltiplas áreas;</li>
+<li>Encaminhamento/Agendamento diretamente para um ou mais operadores;</li>
+<li>Calendário de chamados;</li>
+<li>Módulo de inventário reestruturado para permitir o gerenciamento de qualquer tipo de bem durável, com diferentes estruturas e configurações;</li>
+<li>Muitas melhorias e correções..</li>
+</ul>
+<h2>Ocorrências</h2>
+<h3>Novo campo padrão: Cliente</h3>
+<p>Na prática será uma nova forma de agrupamento e separação dos chamados no sistema; Agrupando usuários, unidades e departamentos.</p>
+<p>Afeta todos os relatórios, consultas e painel de controle;</p>
+<h3>Formulários dinâmicos</h3>
+<p>Aplicável no processo de abertura de chamados, essa funcionalidade permite definir um tipo específico de formulário para cada tipo de solicitação, de acordo com o que for relevante para cada caso;</p>
+<h3>Aprovação e avaliação dos chamados</h3>
+<p>Agora o usuário solicitante pode validar ou rejeitar a conclusão do atendimento bem como realizar a sua avaliação;</p>
+<p>Após aprovado, o solicitante deverá selecionar uma das seguintes opções de avaliação: Ótimo, Bom, Regular ou Ruim.</p>
+<p>Caso o atendimento seja rejeitado, o chamado voltará para a fila de atendimento assumindo o status configurado para este fim. O chamado poderá ir para a fila direta do operador responsável ou para a fila aberta, dependendo da configuração do status para chamados rejeitados. Definição em Admin &gt; Configurações gerais &gt; Configurações básicas :: Status para rejeitados.</p>
+<p>Mesmo chamados abertos por e-mail ou via formulário sem autenticação poderão ser avaliados pelo solicitante (via url gerada com nova variável ambiente “%rating_url%”, que só poderá ser utilizada no contexto do email enviado para o contato do solicitante no ato da conclusão do chamado e também no novo evento “Solicitação de aprovação/avaliação” que será disparado no ato da conclusão do atendimento);</p>
+<p>O sistema permite a configuração de prazo para a realização da aprovação e avaliação. Chamados fora do prazo serão auto-aprovados e auto-avaliados (a avaliação a ser recebida deverá ser configurada via painel de administração);</p>
+<h3>Novas guias/seções:</h3>
+<ul>
+<li>
+<p>Pendentes de aprovação (em Home &gt; Meus Chamados): Guia que será exibida sempre que houver chamados aguardando aprovação/avaliação pelo usuário logado;</p>
+</li>
+<li>
+<p>Agendados para mim (em Home &gt; Meus Chamados): Guia que listará os chamados que estiverem agendados diretamente para a fila do operador logado;</p>
+</li>
+<li>
+<p>Áreas Geridas (em Home): Com a capacidade de gerência de múltiplas áreas, a opção que era “Minha Área”, agora é “Áreas Geridas”, trazendo informações sobre os chamados das áreas sob gerência do usuário logado; Para operadores que não forem gerentes, a opção “Minha Área” continua existindo, e exibe apenas as informações sobre os chamados da área primária do usuário;</p>
+</li>
+</ul>
+<h3>Árvore de chamados</h3>
+<p>Acessível por meio do menu “Home”) foi re-escrita para permitir até 5 níveis, encadeáveis e selecionáveis, de agrupamentos. Na versão anterior, o agrupamento era fixo por área de atendimento e status.</p>
+<p>Também é possível definir se o carregamento das listagens fará o cálculo de SLAs ou não, possibilitando menor tempo de resposta na exibição das listagens.</p>
+<p>Além disso, o layout também foi modificado, melhorando a experiência de uso.</p>
+<h3>Impressão para atendimento</h3>
+<p>Agora é possível selecionar os campos que serão impressos;</p>
+<p>Também é possível selecionar campos personalizados para a impressão;</p>
+<h3>Calendário de chamados</h3>
+<p>Nova opção no menu de ocorrências. Apresenta o calendário de chamados abertos, concluídos e agendados.</p>
+<p>Possíveis filtros:</p>
+<ul>
+<li>Cliente;</li>
+<li>Área de atendimento;</li>
+<li>Operadores;</li>
+</ul>
+<h3>Filtro avançado:</h3>
+<ul>
+<li>
+<p>Filtro por clientes;</p>
+</li>
+<li>
+<p>Filtro por avaliação dos atendimentos;</p>
+</li>
+<li>
+<p>Filtro sobre atendimentos rejeitados</p>
+</li>
+<li>
+<p>Novas colunas no retorno das consultas:</p>
+<ul>
+<li>
+<p>Avaliação do atendimento;</p>
+</li>
+<li>
+<p>Rejeições (traz a quantidade de rejeições de cada chamado retornado no filtro)</p>
+</li>
+<li>
+<p>SLA Resposta: coluna textual, permitindo a sua impressão (pois os leds da coluna padrão “SLAs” não são imprimíveis);</p>
+</li>
+<li>
+<p>SLA Solução: coluna textual, permitindo a sua impressão (pois os leds da coluna padrão “SLAs” não são imprimíveis);</p>
+</li>
+<li>
+<p>Tempo filtrado de duração do atendimento (contabilizado a partir da primeira resposta ao chamado);</p>
+</li>
+<li>
+<p>Tempo absoluto de duração do atendimento (contabilizado a partir da primeira resposta ao chamado);</p>
+</li>
+<li>
+<p>Descrição Técnica: Descrição técnica fornecida pelo operador no ato da conclusão do atendimento;</p>
+</li>
+<li>
+<p>Solução: Descrição da solução adotada, fornecida pelo operador no ato da conclusão do atendimento;</p>
+</li>
+<li>
+<p>Operador(es): Exibe o operador/operadores vinculados ao chamado;</p>
+</li>
+</ul>
+</li>
+<li>
+<p>Agora é possível memorizar, para consultas futuras, tanto as colunas visíveis quanto a sua posição. Ou seja, não é mais necessário repetir as configurações de exibição a cada nova consulta. Essa opção também está disponível nas listagens retornadas pelos cards, no painel de controle;</p>
+</li>
+<li>
+<p>Na opção de exportação para PDF, agora a impressão vem com a logomarca;</p>
+</li>
+</ul>
+<h3>Painel de controle:</h3>
+<ul>
+<li>
+<p>Foi adicionado o filtro por cliente;</p>
+</li>
+<li>
+<p>Novo card: Aguardando avaliação.</p>
+<p>Retorna a listagem de chamados com atendimento concluído e que aguardam avaliação por parte do solicitante. A listagem retornada é limitada aos filtros e às áreas que o operador logado faz parte (dependendo da configuração relacionada à visibilidade entre áreas).</p>
+</li>
+<li>
+<p>Novos gráficos:</p>
+<ul>
+<li>
+<p>Agendados para Operadores: traz a informação de chamados agendados e encaminhados para a fila direta de operadores;</p>
+</li>
+<li>
+<p>Chamados em aberto por cliente: traz a informação de chamados em aberto no sistema, agrupados por cliente;</p>
+</li>
+<li>
+<p>Quadro geral por clientes no mês atual: traz um resumo dos chamados abertos e encerrados no mês corrente para cada cliente;</p>
+</li>
+<li>
+<p>Chamados por cliente nos últimos meses: traz o total de chamados abertos nos últimos 4 meses, agrupados por clientes;</p>
+</li>
+<li>
+<p>Chamados Encerrados por Cliente nos últimos meses: traz o total de chamados concluídos nos últimos 4 meses, agrupados por clientes;</p>
+</li>
+<li>
+<p>Avaliação dos chamados no mês atual: traz as informações de acordo com as avaliações recebidas pelos atendimentos no mês corrente;</p>
+</li>
+</ul>
+</li>
+</ul>
+<h3>Relatórios</h3>
+<ul>
+<li>
+<p>O relatório “Atendimentos por técnico” agora considera também os operadores auxiliares envolvidos com o atendimento;</p>
+</li>
+<li>
+<p>Novo relatório: “Encerramentos por técnico (responsável)”, que considera apenas o operador responsável pelo atendimento;</p>
+</li>
+<li>
+<p>Novo relatório: “Quadro de chamados por cliente”;</p>
+</li>
+<li>
+<p>Novo relatório: “Quadro geral de Chamados por Área de Atendimento”, que traz informações gerais sobre os chamados do período e inclui as avaliações;</p>
+</li>
+<li>
+<p>Novo relatório: Avaliação dos chamados</p>
+</li>
+<li>
+<p>A tela de consulta de cada relatório agora memoriza os dados fornecidos no filtro, como: Cliente, Área, Período.. Dessa forma não é necessário redefinir todos os campos do filtro a cada nova consulta de relatório;</p>
+</li>
+</ul>
+<h3>Diversos</h3>
+<ul>
+<li>A função de campos personalizados com máscara de preenchimento agora funciona também no formulário de abertura de chamados sem autenticação;</li>
+</ul>
+<ul>
+<li>
+<p>Formulários de abertura agora podem ter definidos campos customizados que estarão presentes nas telas de detalhes e edição dos chamados mas ocultos no formulário de abertura;</p>
+</li>
+<li>
+<p>Novas informações/opções acessíveis pela tela de detalhes dos chamados:</p>
+<ul>
+<li>
+<p>Agora, na maioria das situações, haverá uma mensagem informativa, logo abaixo do menu de opções, sobre o estado corrente do chamado visualizado.</p>
+</li>
+<li>
+<p>Novo campo: Cliente;</p>
+</li>
+<li>
+<p>Avaliação do atendimento (quando concluído);</p>
+</li>
+<li>
+<p>Operadores auxiliares (quando aplicável)</p>
+</li>
+<li>
+<p>Tempo do atendimento (quando concluído)</p>
+</li>
+<li>
+<p>Agora na janela que traz as informações de SLA, há também a informação do tempo de duração do atendimento (filtrado e absoluto), contabilizado a partir da primeira resposta;</p>
+</li>
+<li>
+<p>A função “Agendar” agora é “Agendar/Encaminhar” e permite tanto o agendamento clássico quanto o agendamento ou encaminhamento diretamente para a fila de um ou mais operadores. Nessa tela também é possível ter acesso direto ao calendário de agendados, possibilitando a avaliação sobre eventuais conflitos de agenda.</p>
+</li>
+</ul>
+</li>
+<li>
+<p>Chamados concluídos ou encerrados não podem mais ser editados ou receberem informações do solicitante;</p>
+</li>
+<li>
+<p>Na pesquisa na base de soluções, agora é possível marcar ou não se a consulta deve buscar também nos comentários (assentamentos) dos chamados;</p>
+</li>
+<li>
+<p>A busca por soluções agora traz os resultados paginados;</p>
+</li>
+</ul>
+<h3>Correções</h3>
+<ul>
+<li>
+<p>Abertura de chamados por e-mail: Em alguns casos, o sistema não conseguia mover a mensagem da caixa de entrada, apenas copiava, fazendo com que o sistema abrisse vários chamados para um mesmo email enviado.</p>
+</li>
+<li>
+<p>Na abertura de chamados, o usuário estava recebendo uma cópia do e-mail enviado para a área de atendimento;</p>
+</li>
+<li>
+<p>A busca por soluções estava com um bug que fazia com que os resultados viessem repetidos;</p>
+</li>
+<li>
+<p>Outro bug na busca por soluções era quando fosse clicado no número de chamado para ver seus detalhes, o sistema gerava erro interno (não exibido para o usuário) e não era possível fazer novas consultas sem recarregar o script;</p>
+</li>
+<li>
+<p>Na “Busca por número do chamado”, sempre que se abrisse as informações do chamado retornado, a tela de consulta não funcionava mais para novas consultas (era necessário clicar no menu lateral novamente para realizar novas consultas);</p>
+</li>
+</ul>
+<h2>Inventário</h2>
+<p>Possivelmente, nessa versão 5, o módulo de inventário foi a área do sistema que sofreu as maiores modificações estruturais. Saindo de um modelo que era limitado a uma estrutura fixa e específica de características cadastrais, para um modelo aberto e flexível, capaz de gerir qualquer tipo de ativo/bem durável com, praticamente, qualquer tipo de estrutura e configuração.</p>
+<p>Como efeito colateral, algumas opções das versões anteriores foram descontinuadas. Isso significa que as opções, embora ainda acessíveis, não terão mais a função de registro, apenas a função de leitura das informações lá cadastradas. Na prática, a principal questão diz respeito aos “componentes avulsos” que na versão atual não terão mais função (uma vez que todos os itens serão cadastrados como “ativos”). Se você possui itens cadastrados como componentes avulsos, poderá cadastrá-los (manualmente) como ativos de inventário e então removê-los da base obsoleta de componentes avulsos.</p>
+<p>Outro ponto que está sendo revisto é sobre o cadastro de softwares. A intenção é também poder utilizar o cadastro de ativos para esse fim, utilizando-se de uma opção existente no cadastro de categorias de ativos, que identifica o tipo de ativo como sendo “digital” (mais informações no decorrer desse documento);</p>
+<p>Você pode ter uma visão prática sobre algumas das novas capacidades do módulo de inventário assistindo a esse vídeo:</p>
+<ul>
+<li><a href="https://www.youtube.com/watch?v=c1ZdWIu5Vm0">https://www.youtube.com/watch?v=c1ZdWIu5Vm0</a></li>
+</ul>
+<h3>Macro mudanças</h3>
+<ul>
+<li>Novo campo padrão: Cliente - Na prática será uma nova forma de agrupamento e separação dos ativos de inventário;</li>
+<li>Campos customizados;</li>
+<li>Características mensuráveis (características que podem ser medidas e comparadas);</li>
+<li>Composição de ativos (ativo composto com outros ativos);</li>
+<li>Controle de acesso aos itens de inventário das unidades com base na área primária do operador;</li>
+<li>Registro de modificações de especificações;</li>
+<li>Filtro avançado consegue pesquisar por campos customizados, Características diretas ou Características agregadas;</li>
+</ul>
+<h3>Opções do menu</h3>
+<h4>Início</h4>
+<p>mantém a exibição da mesma forma como na versão anterior. No entanto, destaca que a seção sobre componentes avulsos (caso exista, atualizada de versões anteriores) será descontinuada.</p>
+<p>Agora ao clicar em qualquer tipo de ativo na primeira coluna, a listagem dos ativos do mesmo tipo aparece em uma janela popup, com capacidade de definição das colunas que devem ser visíveis, ordem de exibição e exportação das informações exibidas.</p>
+<h4>Consultas</h4>
+<ul>
+<li>
+<p>Consulta rápida: Agora é possível limitar o filtro das unidades em função do filtro de clientes. As opções poderão estar limitadas caso exista configuração de limite de clientes e unidades a serem acessados pela área do operador logado (ver em “Áreas de Atendimento”);</p>
+</li>
+<li>
+<p>Filtro avançado para ativos (antigo “Filtro para equipamentos”): filtro poderoso com capacidade de combinar diversos parâmetros de busca como características diretas e/ou agregadas do ativo e/ou campos customizados.</p>
+<ul>
+<li>
+<p>Novos campos do filtro:</p>
+<ul>
+<li>Cliente, Categoria do tipo do ativo, part-number</li>
+</ul>
+</li>
+<li>
+<p>Novas seções do filtro:</p>
+<ul>
+<li>
+<p>Características diretas: Dizem respeito às características que são definidas no modelo do ativo e que são assumidas como inerentes do ativo. Ex: Altura, largura, peso, potência, volume, etc.. Ou seja, qualquer característica que esteja relacionada ao modelo do ativo. Podem ser adicionado tantos filtros quanto necessários para combinar informações e limitar o escopo da busca.</p>
+</li>
+<li>
+<p>Características agregadas: Dizem respeito às características das partes agregadas ao ativo principal. As partes agregadas possuem características próprias que podem servir de base para a consulta. Por exemplo: pesquisar por ativos que possuam SSD com capacidade de armazenamento superior à 256GB e menor do que 1TB (sim, é possível pesquisar com unidades de medidas diferentes). Outro exemplo: pesquisar por ativos que possuam motor elétrico, que a potência do motor seja maior do que 1,5hp e que o motor tenha um peso máximo de 10kg. É possível combinar quantos filtros forem necessário para ajustar o escopo da busca.</p>
+</li>
+<li>
+<p>Campos customizados: Dizem respeito a características adicionadas aos ativos principais por meio de campos customizados. Por exemplo: NFC, 5G, Endereço MAC, IP, IMEI, cor, etc..</p>
+</li>
+</ul>
+</li>
+<li>
+<p>Colunas retornadas: Além das informações básicas diretas de cada ativo, também são exibidas colunas com as características do modelo e características agregadas (que podem ser também softwares, como veremos), além das colunas referentes aos campos customizados.</p>
+</li>
+</ul>
+</li>
+<li>
+<p>Filtro para componentes avulsos: Função descontinuada. A partir da versão 5 todos os itens de inventário serão “ativos”, portanto, apenas o filtro avançado será o responsável pelas buscas;</p>
+</li>
+<li>
+<p>Histórico de localização: foi adicionado o campo para filtro de cliente a fim de limitar a exibição das unidades possíveis. Além disso, agora também exibe quem foi o autor da modificação (o autor só será exibido para modificações realizadas a partir da nova versão do sistema);</p>
+</li>
+<li>
+<p>Por Localização Anterior: foram adicionados campos de filtro para cliente e unidade para limitar a exibição dos departamentos possíveis.</p>
+</li>
+</ul>
+<h3>Funções modificadas ou novas:</h3>
+<ul>
+<li>Menu “Ativos de inventário” (antigo “Hardware”):
+<ul>
+<li>Antes: “Equipamentos”, agora: “Árvore de ativos”: exibe a distribuição dos ativos de inventário com até 5 níveis de agrupamentos encadeáveis e selecionáveis (similar à árvore de chamados), desta forma é possível ter acesso às informações de ativos cadastrados com base no agrupamento de várias características similares entre os bens.</li>
+</ul>
+</li>
+</ul>
+<h4>Cadastro de Ativos</h4>
+<p>É o cadastro dos itens de inventário. É possível cadastrar praticamente qualquer tipo de bem durável, com diferentes estruturas e configurações.</p>
+<ul>
+<li>Fluxo padrão:
+<ol>
+<li>Cadastro de campos personalizados (se aplicáveis) que serão utilizados pelo tipo de ativo;</li>
+<li>Cadastro da categoria do ativo (em Inventário &gt; Diversos &gt; Categorias de ativos);</li>
+<li>Cadastro do tipo de ativo (em Inventário &gt; Ativos de inventário &gt; Tipos de Ativos);</li>
+<li>Criação do formulário para cadastro (na área de administração em Admin &gt; Inventário &gt; Formulários de cadastro de ativos);</li>
+<li>Cadastro de características mensuráveis (em Inventário &gt; Diversos &gt; Características mensuráveis), se aplicável;</li>
+<li>Cadastro do fabricante (em Inventário &gt; Diversos &gt; Fabricantes);</li>
+<li>Cadastro do modelo do ativo (em Inventário &gt; Tipos de Ativos &gt; Modelos de Ativos);</li>
+<li>Cadastro do ativo (em Inventário &gt; Ativos de inventário &gt; Cadastro de Ativos).</li>
+</ol>
+</li>
+</ul>
+<h4>Componentes Avulsos</h4>
+<p>Opção legada de versões anteriores. Essa opção será removida em versões futuras.</p>
+<h4>Tipos de Ativos</h4>
+<p>Antigo “Tipos de equipamentos”: Agora, no formulário de cadastro de tipos de ativos, é possível definir:</p>
+<ul>
+<li>Categoria: é a categoria para classificação e agrupamento de tipos de ativos;</li>
+<li>Pode ser um componente de: aplicável quando o tipo de ativo puder fazer parte de um ativo maior. Ex: um SSD pode ser um componente de um notebook;</li>
+<li>Pode possuir componentes: aplicável quando o tipo de ativo puder possuir outros tipos de ativos: Ex: Um nobreak pode possuir baterias;</li>
+<li>Perfil de cadastro: diz respeito ao qual formulário será utilizando para cadastro de ativos desse tipo.</li>
+</ul>
+<h4>Modelos de Ativos</h4>
+<p>Antigo “Modelos de equipamentos”: Agora, os modelos de ativos podem receber diversas informações de características diretas que possibilitam a comparação entre diferentes modelos. Nesse cadastro é possível definir:</p>
+<ul>
+<li>Tipo: a mesma seleção que já existia na versão anterior;</li>
+<li>Fabricante: na versão anterior, essa informação não era estruturada;</li>
+<li>Modelo: descrição textual a respeito do modelo que se está cadastrando;</li>
+<li>Característica: podem ser selecionadas diversas características mensuráveis como, por exemplo: peso, tensão, potência, altura, frequência, etc.. Cada modelo pode ter nenhuma ou várias características mensuráveis; Essas características poderão servir como filtro para ativos, por meio do filtro avançado para ativos;</li>
+<li>Arquivo: mesma opção que já existia na versão anterior.</li>
+</ul>
+<h4>Modelos de Configuração</h4>
+<p>Opção legada de versões anteriores. Essa opção será removida em versões futuras. Na versão 5, para salvar uma configuração basta clicar em um botão na tela de detalhes do ativo: “Salvar configuração física”;</p>
+<h4>Tipos de Componentes</h4>
+<p>Opção legada de versões anteriores. Essa opção será removida em versões futuras. Na versão 5, qualquer tipo de componente físico deve ser cadastrado por meio do menu: Cadastro de Ativos;</p>
+<h4>Modelos de Componentes</h4>
+<p>Opção legada de versões anteriores. Essa opção será removida em versões futuras. Na versão 5, qualquer modelo de componente deve ser cadastrado por meio do menu: Modelos de Ativos;</p>
+<h4>Softwares</h4>
+<p>Por ora, esse menu permanece como na versão anterior. No entanto, a intenção é removê-lo visto que agora é possível cadastrar softwares pelo próprio cadastro de ativos. Uma vez que se cadastre o tipo do ativo em alguma categoria marcada como “Digital” (veja na seção Inventário &gt; Diversos &gt; Categorias de Ativos), ele poderá ser vinculado aos equipamentos e aparecerá em uma seção distinta das informações de hardwares agregados.</p>
+<h4>Diversos</h4>
+<p>Nesta seção foram adicionadas duas novas opções:</p>
+<ul>
+<li>
+<p>Características mensuráveis</p>
+<p>São informações capazes de serem comparadas por meio de alguma unidade de medida. Essas informações podem compor o modelo de um ativo de inventário (características diretas) ou compor os modelos de ativos que estão agregados ao ativo principal (características agregadas).</p>
+<p>Por padrão, o sistema já traz diversos tipos de características cadastradas, como por exemplo: Carga elétrica, peso, armazenamento, altura, frequência, etc..</p>
+<p>É possível cadastrar qualquer tipo de característica que possa ser mensurada, bastando definir a unidade de medida de referência e o fator de comparação.</p>
+<p>Exemplo: característica “armazenamento”, unidade de medida de referência (fator de comparação = 1): Megabyte. Ao se cadastrar a unidade de medida Gigabyte, é necessário informar o fator de comparação equivalente para transformar a unidade de referência (nesse caso, Megabyte) em 1 Gigabyte, ou seja, multiplicar por 1024 (fator de comparação: 1024, operação: multiplicar). Na dúvida, baseie-se nas características já cadastradas para compreender o processo.</p>
+<p>Esses fatores de comparação são utilizados para comparar ativos cadastrados com características de diferentes unidades.</p>
+<p>Exemplo: é possível comparar um SSD que foi cadastrado como tendo armazenamento de 512GB com um SSD que foi cadastrado com armazenamento de 1TB. Ou seja, mesmo cadastrados com unidades diferentes (GB e TB), o sistema saberá reconhecer qual possui maior capacidade de armazenamento.</p>
+</li>
+<li>
+<p>Categorias de Ativos</p>
+<p>As categorias permitem um agrupamento e classificação dos ativos em função de características similares (É possível agrupar os ativos por categoria diretamente na árvore de ativos em Inventário &gt; Ativos de inventário &gt; Árvore de ativos ou filtrar por categoria no filtro avançado).</p>
+<p>Ao se cadastrar uma categoria, é possível defini-la como sendo “Digital”, dessa forma, o sistema entenderá que tipos de ativos que estiverem nessa categoria não serão físicos, e sim softwares, licenças, etc..</p>
+<p>Também é possível definir uma categoria como sendo “Recurso alocável”. Por ora, essa definição ainda não traz consequências práticas no sistema, no entanto, a intenção é possibilitar que ativos com esse tipo de categoria possam ser utilizados como recursos/suprimentos/produtos “alocáveis” vinculados aos chamados.</p>
+<ul>
+<li>
+<p>Perfil de cadastro</p>
+<p>Diz respeito ao formulário que será carregado para cadastro de tipos de ativos que sejam dessa categoria. É possível montar formulários com campos específicos (em Admin &gt; Inventário &gt; Formulários de cadastro de ativos), customizados (em Admin &gt; Campos customizados) ou não.</p>
+</li>
+</ul>
+<p>Também é possível definir uma cor de fundo e cor da fonte para quando forem exibidas etiquetas informativas sobre a categoria do tipo de ativo.</p>
+</li>
+</ul>
+<h4>Estatísticas e relatórios</h4>
+<p>De modo geral, as opções presentes de relatório nesse menu não sofreram grandes alterações, na verdade, algumas estão marcadas como “descontinuadas” pois serão removidas em uma versão futura. Em outras, foi adicionado o campo de filtro “Cliente”.</p>
+<p>Foi adicionado o relatório “Ativos por Características diretas”, onde é possível definir uma característica específica para monitoramento.</p>
+<h2>Administração</h2>
+<h3>Configurações básicas</h3>
+<ul>
+<li>
+<p>Adicionada a seção “Encerramento de chamados”:</p>
+<ul>
+<li>
+<p>Definição do status para atendimentos concluídos (atendimento concluído pelo operador técnico mas ainda não encerrado no sistema em função de estar aguardando a aprovação pelo solicitante);</p>
+</li>
+<li>
+<p>Definição do status para atendimentos rejeitados (atendimento concluído pelo operador técnico mas o solicitante não concorda que o problema tenha sido solucionado);</p>
+</li>
+<li>
+<p>Tempo máximo para validação e avaliação do atendimento: definição do prazo, em dias, para que o solicitante realize a aprovação (ou rejeição) do atendimento recebido, além de realizar a avaliação do mesmo. É possível definir que o tempo limite não considere os finais de semana;</p>
+</li>
+<li>
+<p>Avaliação automática: definição sobre qual avaliação o atendimento deverá receber, de forma automática, para os casos onde a avaliação não ocorra dentro do prazo definido;</p>
+</li>
+</ul>
+</li>
+<li>
+<p>Novas opções na seção “Agendamento / encaminhamento de chamados” (antiga “Agendamento de chamados”):</p>
+<ul>
+<li>
+<p>Status para chamados agendados para operadores: será o status que o chamado receberá quando o chamado for agendado para a fila direta de um ou mais operadores;</p>
+</li>
+<li>
+<p>Status para retorno na fila: Status para chamados agendados e reservados para operadores específicos quando atingirem a data programada para o atendimento;</p>
+</li>
+<li>
+<p>Status definido para os chamados encaminhados na abertura: Essa opção já existia na versão 4 e agora está agrupada nessa seção;</p>
+</li>
+<li>
+<p>Marca primeira resposta ao agendar/encaminhar?: Define o comportamento do sistema quanto à marcação da primeira resposta durante a ação de encaminhamento/agendamento de chamados;</p>
+</li>
+</ul>
+</li>
+<li>
+<p>Reabertura de chamados:</p>
+<ul>
+<li>Agora é possível definir um status de retorno para fila, embora, com a nova funcionalidade de aprovação de chamados, essa opção só faça sentido para chamados abertos e encerrados pelo mesmo operador (que nesse caso não poderá aprovar/avaliar o próprio chamado);</li>
+</ul>
+</li>
+<li>
+<p>Upload de arquivos:</p>
+<ul>
+<li>Agora a definição do tamanho máximo de arquivos está em MB (ainda limitado ao tamanho máximo de 10MB);</li>
+</ul>
+</li>
+</ul>
+<p>Em todas as seções, onde há a definição de algum tipo de status, agora são exibidas as informações sobre o tipo de fila configurada e também sobre a parada de relógio relacionado à cada status, facilitando a compreensão do comportamento do sistema já na seleção do status;</p>
+<h3>Configurações estendidas:</h3>
+<ul>
+<li>
+<p>Nas configurações para LDAP, é possível definir um cliente para que o usuário seja vinculado a partir do primeiro acesso;</p>
+</li>
+<li>
+<p>Na seção referente às configurações de chamados abertos por email, na entrada dos chamados na fila, é possível definir um cliente padrão que estará vinculado aos chamados abertos por esse meio;</p>
+</li>
+<li>
+<p>Na seção de configuração para chamados abertos sem autenticação, também é possível definir um cliente padrão que será vinculado aos chamados abertos por esse meio;</p>
+</li>
+</ul>
+<h3>Email - Mensagens padrão</h3>
+<p>Na listagem dos modelos de mensagens, houve melhorias na exibição das informações referentes a cada evento, ficando mais fácil identificar quando cada mensagem é aplicada;</p>
+<p>Novos modelos (em alguns casos, há mais de um modelo com a mesma nomenclatura, no entanto, com aplicação em situações distintas):</p>
+<ul>
+<li>
+<p>Agendamento: email enviado para o operador quando o chamado for agendado diretamente para a fila do operador;</p>
+</li>
+<li>
+<p>Rejeição: email enviado para a área responsável pela conclusão do atendimento quando a mesma for rejeitada pelo solicitante;</p>
+</li>
+<li>
+<p>Rejeição: email enviado para o operador responsável pela conclusão do atendimento quando a mesma for rejeitada pelo solicitante;</p>
+</li>
+<li>
+<p>Solicitação de aprovação/avaliação: email enviado para o solicitante sempre que um atendimento for concluído.</p>
+</li>
+</ul>
+<h3>Áreas de atendimento:</h3>
+<ul>
+<li>
+<p>Na listagem de áreas, agora há a coluna referente à configuração de abertura dinâmica.</p>
+</li>
+<li>
+<p>A opção de “Abertura dinâmica” define se o formulário de abertura de chamados funcionará no modo clássico (onde o formulário de abertura é carregado em função da área primária do usuário logado) ou funcionará no modo dinâmico (nesse caso, é apresentada primeiro a opção de seleção de tipo de solicitação, que definirá qual será a área que receberá o chamado e qual será o formulário de abertura);</p>
+</li>
+<li>
+<p>Na definição de “módulos de acesso”, ao habilitar o módulo de inventario é possível a limitar o acesso a clientes e unidades específicas. Essa configuração não terá efeito sobre usuários administradores;</p>
+</li>
+<li>
+<p>Na definição de gerentes para a área, agora é possível selecionar usuários de outras áreas (desde que de mesmo nível), já que um usuário pode ser gerente de múltiplas áreas; No caso de área que presta atendimento, apenas operadores que façam parte da área poderão ser definidos como gerentes;</p>
+</li>
+<li>
+<p>Na definição das áreas para as quais a área selecionada poderá abrir chamados, agora é necessário definir uma das áreas como sendo padrão. Essa opção será considerada no algoritmo da abertura dinâmica para quando o tipo de solicitação não tiver uma área padrão definida para seu atendimento;</p>
+</li>
+</ul>
+<h3>Formulários de abertura</h3>
+<p>Antigo “Perfis de tela de abertura”.</p>
+<ul>
+<li>
+<p>Na definição de campos customizados, agora é possível definir campos que farão parte do formulário apenas nas telas de edição e detalhes das ocorrências, ou seja, não serão exibidos no formulário de abertura;</p>
+</li>
+<li>
+<p>Também é possível definir campos personalizados que nunca devem ser exibidos para o usuário final;</p>
+</li>
+<li>
+<p>Definição do formulário de abertura padrão (para casos quando a abertura dinâmica estiver habilitada mas o formulário não estiver defnido no tipo de solicitação);</p>
+</li>
+<li>
+<p>Nova coluna na tela de administração de formulários de abertura mostrando para quais tipos de solicitação cada perfil está vinculado (quando a abertura dinâmica estiver habilitada);</p>
+</li>
+<li>
+<p>Agora é possível configurar para que o campo de upload de arquivos, na tela de abertura, seja de preenchimento obrigatório;</p>
+</li>
+</ul>
+<h3>Obrigatoriedade de campos</h3>
+<p>Adicionado o campo “Cliente” como opção de obrigatoriedade de preenchimento nas telas de edição e conclusão do atendimento;</p>
+<h3>Tipos de Solicitações</h3>
+<p>Antigo “Tipos de Problemas”.</p>
+<ul>
+<li>
+<p>Na definição da área de atendimento, quando forem definidas, especificamente, mais de uma área, é necessário definir uma como sendo a área padrão. Essa informação será considerada para a definição de que área receberá o chamado quando a abertura dinâmica estiver habilitada.</p>
+</li>
+<li>
+<p>Formulário de abertura de chamados: vinculação do tipo de solicitação a algum formulário de abertura. O formulário vinculado será carregado quando a área do solicitante estiver configurada para “Abertura dinâmica” e o tipo de solicitação for selecionado durante o processo de abertura de chamados;</p>
+</li>
+</ul>
+<h3>Tipos de Status</h3>
+<p>Agora há a opção de definir status como “Ignorado”. Funciona como um tipo de “arquivamento”. Chamados com status definidos como “ignoráveis” não serão considerados em nenhuma consulta geral e também em relatórios. Só poderão ser recuperados caso seja feita uma busca direta pelo seu número ou pelo seu status.</p>
+<h3>Formulários de cadastro de ativos</h3>
+<p>Funciona como os formulários de abertura (no módulo de ocorrências). Aqui são definidos os campos que aparecerão nos formulários de cadastro dos ativos de acordo com os tipos de ativos. Vários tipos de ativos podem compartilhar um mesmo formulário ou terem um formulário específico para cada caso.</p>
+<h3>Clientes</h3>
+<p>Possibilita a administração (cadastro, exibição, edição e exclusão) de clientes;</p>
+<ul>
+<li>
+<p>Na prática é uma nova forma de agrupamento e separação tanto dos chamados quanto dos ativos de inventário no sistema; Agrupando usuários, unidades e departamentos.</p>
+</li>
+<li>
+<p>Por padrão, o sistema traz dois clientes ativos: Operação e Cliente solicitante.</p>
+<ul>
+<li>
+<p>O cliente “Operação” é reservado para agregar todos os usuários de nível de operação e administração do sistema. Representa a própria organização que presta os serviços. Esse cliente não pode ser excluído do sistema mas pode ser renomeado e editado à vontade.</p>
+</li>
+<li>
+<p>O cliente “Cliente solicitante”: representa qualquer cliente solicitante (agrupamento de usuários de nível “somente-abertura”). Pode ser apenas um ou diversos.</p>
+</li>
+</ul>
+</li>
+<li>
+<p>Um cliente pode agrupar vários usuários;</p>
+</li>
+<li>
+<p>Um cliente pode agrupar várias unidades e por consequência, agrupar vários departamentos (nessa versão, os departamentos podem ser vinculados às unidades);</p>
+</li>
+<li>
+<p>O formulário para cadastro e gerenciamento de clientes suporta a utilização de campos personalizados;</p>
+</li>
+<li>
+<p>Tipos de clientes: qualquer classificação que se queira utilizar para o agrupamento. Ex: Locação, Comodato, etc..</p>
+</li>
+<li>
+<p>Status de cliente: qualquer classificação que se queira utilizar para o agrupamento. Ex: Vigente, Pendente, etc..</p>
+</li>
+</ul>
+<h3>Unidades</h3>
+<p>A partir da versão 5, a figura das unidades passou a ter maior importância na organização das informações do sistema. Uma unidade pode ser entendida como uma identificação para uma localização física, contendo diversos departamentos como seções dessa localização.</p>
+<p>O gerenciamento de unidades passou para o menu de clientes e agora possui um campo para a realização desse vínculo: Cliente</p>
+<h3>Departamentos</h3>
+<p>O gerenciamento de departamentos passou para o menu de clientes e agora possui campos para a vinculação com o cliente por meio da unidade;</p>
+<p>Prédios, reitorias e domínios de rede: todos esses entes agora também são vinculados à clientes por meio das unidades;</p>
+<h3>Centros de Custo</h3>
+<p>O gerenciamento de centros de custos passou para o menu de clientes e agora possui campo para a vinculação direta com o respectivo cliente;</p>
+<h3>Campos customizados</h3>
+<p>Essa opção saiu do menu de ocorrências pois agora suporta a criação de campos para serem utilizados também no módulo de inventário e no cadastro de clientes;</p>
+<p>Os campos do tipo “Área de texto” agora são renderizados utilizando a linha toda do formulário (antes ocupava apenas uma coluna, como os demais campos);</p>
+<h3>Usuários</h3>
+<ul>
+<li>
+<p>Agora os usuários são vinculados a clientes. Usuários operadores e administradores sempre estarão vinculados ao cliente reservado “Operação” (esse nome pode ser alterado no painel de administração de Clientes). Usuários de nível “somente abertura”, deverão ser vinculados a qualquer cliente exceto o “Operação”;</p>
+</li>
+<li>
+<p>Agora é possível definir que usuários sejam gerentes de múltiplas áreas:</p>
+</li>
+<li>
+<p>Usuários de nível “somente abertura” só poderão ser gerentes de áreas de nível somente abertura (que não prestam atendimento);</p>
+</li>
+<li>
+<p>Usuários de nível de operação ou administradores só poderao ser gerentes de áreas que façam parte (área primária e secundárias);</p>
+</li>
+<li>
+<p>Novas opções:</p>
+<ul>
+<li>
+<p>Pode encaminhar: Opção disponível apenas para usuários operadores. Indica que o operador poderá encaminhar chamados diretamente para a fila direta de outro operador, seja no processo de abertura ou por meio da opção “Agendar/Encaminhar” (disponível na tela de detalhes dos chamados);</p>
+</li>
+<li>
+<p>Pode receber: Opção disponível para usuários operadores e administradores. Indica que o operador/administrador poderá receber encaminhamentos de chamados em sua fila direta de chamados (também podem ser chamados agendados para a fila direta do operador/administrador);</p>
+</li>
+<li>
+<p>Cor de fundo: Será a cor de fundo para eventos específicos do usuário quando aparecerem no calendário de agendados;</p>
+</li>
+<li>
+<p>Cor da fonte: será a cor da fonte para eventos específicos do usuário quando aparecerem no calendário de agendados;</p>
+</li>
+</ul>
+</li>
+<li>
+<p>Na listagem de usuários, agora há uma coluna informando o cliente ao qual o usuário está vinculado. Além disso, a coluna “Gerente” lista todas as áreas que estão sob gerência de cada usuário (quando aplicável);</p>
+</li>
+</ul>
+<h2>Correções/ajustes diversos</h2>
+<ul>
+<li>Agora a tela de login também se adapta à telas com resoluções altas;</li>
+</ul>
+<h2>Nomenclaturas alteradas</h2>
+<ul>
+<li>
+<p>Antes: Tipos de problemas -&gt; Agora: Tipos de solicitações</p>
+</li>
+<li>
+<p>Antes: Tipos de equipamentos -&gt; Agora: Tipos de Ativos</p>
+</li>
+<li>
+<p>Antes: Assentamentos -&gt; Agora: Comentários</p>
+</li>
+<li>
+<p>Antes: Perfis de tela de abertura -&gt; Agora: Formulários de abertura</p>
+</li>
+</ul>
+<h2>Pendências conhecidas</h2>
+<ul>
+<li>
+<p>Campos customizados não gravam histórico de modificações;</p>
+</li>
+<li>
+<p>Na API de integração, não é possível enviar arquivos como anexos na criação e também não é possível obter os anexos existentes via o método de leitura;</p>
+</li>
+<li>
+<p>A abertura de chamados por e-mail não suporta a inclusão de anexos;</p>
+</li>
+</ul>
+<hr />
+
+
+<h1 id="40_ocomon-40x-outubro-de-2021---versão-anterior-33">OcoMon 4.0x <small>(Versão anterior: 4.0RC1)</small></h1>
+<h4>Lançamento: Janeiro de 2022</h4><br/>
+<h3 id="40_requisitos-da-versão">Requisitos da versão</h3>
+<ul>
+<li>MySQL a partir da versão 5.6 (Ou MariaDB a partir da versão 10.2)</li>
+<li>PHP a partir da versão 7.4<ul>
+<li>Módulos do PHP: PDO, pdo_mysql, curl, iconv, gd, openssl, imap, ldap, mbstring</li>
+</ul>
+</li>
+</ul>
+<h3 id="40_principais-macro-novidades">Principais macro novidades</h3>
+<ul>
+<li>Autenticação via LDAP;</li>
+<li>API para integração;</li>
+<li>Abertura de chamados via e-mail;</li>
+<li>Fila de e-mails;</li>
+<li>Campos customizados;</li>
+<li>Rótulos (tags) para as ocorrências;</li>
+<li>Filtro para o Painel de Controle;</li>
+<li>Gerência de áreas de atendimento;</li>
+<li>Formulário aberto para abertura de chamados por usuários não cadastrados;</li>
+<li>Flexibilidade para configuração de obrigatoriedade de qualquer dos campos das ocorrências em cada uma das etapas de vida (abertura, edição e encerramento);</li>
+<li>Diversas melhorias cosméticas, refinamentos múltiplos, refatoramentos e otimizações diversas;</li>
+</ul>
+<h4 id="40_autenticação-em-base-ldap">Autenticação em base LDAP</h4>
+<ul>
+<li><p>Agora é possível configurar diretamente pela interface do sistema para que o sistema realize a autenticação em uma base LDAP/AD;</p>
+</li>
+<li><p>No primeiro login do usuário, caso ele ainda não exista na base local, seu registro será criado;</p>
+</li>
+</ul>
+<h4 id="40_api-para-integração">API para integração</h4>
+<ul>
+<li>Desenvolvida uma API para permitir integração com outros sistemas. Nesse momento apenas métodos para abertura e leitura de chamados;</li>
+</ul>
+<h4 id="40_abertura-de-chamados-por-e-mail">Abertura de chamados por e-mail</h4>
+<ul>
+<li>Agora é possível configurar o sistema para que ele verifique uma conta específica de email em busca de novas mensagens que se tornarão, de forma automatizada, chamados no sistema;</li>
+</ul>
+<h4 id="40_filas-de-emails">Filas de emails</h4>
+<ul>
+<li>Agora é possível configurar para que o sistema não realize o processamento de envio de email no mesmo instante da ação do usuário. Nesse caso, o email é salvo no banco de dados e será enviado de acordo com a periodicidade definida em configuração por meio do mecanismo de agendamento de tarefas do servidor;</li>
+</ul>
+<h4 id="40_campos-customizadospersonalizados">Campos customizados/personalizados</h4>
+<ul>
+<li><p>Agora é possível criar campos personalizados para serem utilizados nas ocorrências.</p>
+</li>
+<li><p>É possível criar campos dos tipos: texto, seleção simples, seleção múltipla, número, área de texto, data, data e hora, hora e caixa de marcação.</p>
+</li>
+<li><p>
+Campos do tipo texto permitem a utilização de máscara de formatação (se for expressão regular será utilizada também para validação);
+	</p></li>
+<li><p>Os campos são vinculados aos chamados por meio dos perfis de tela de abertura;</p>
+</li>
+<li><p>Os campos personalizados estão integrados ao filtro avançado e podem ser utilizados como critério de filtro (exceto campos do tipo caixa de texto e caixa de marcação) e aparecem como colunas (inicialmente ocultas) no retorno da consulta;</p>
+</li>
+<li><p>No filtro avançado é possível pesquisar por intervalo para os campos do tipo número, data e data e hora;</p>
+</li>
+</ul>
+<h4 id="40_sistema-de-rótulostags-para-os-chamados">Sistema de rótulos/tags para os chamados</h4>
+<ul>
+<li><p>Agora é possível adicionar rótulos/tags aos chamados em qualquer etapa de seu ciclo de vida (abertura, ediçao ou encerramento);</p>
+</li>
+<li><p>As tags estão integradas ao filtro avançado (podem ser utilizadas como critério de filtro e aparecem como coluna no retorno da consulta);</p>
+</li>
+<li><p>As consultas no filtro avançado podem utilizar operador &quot;E&quot; ou &quot;OU&quot; em combinação com o operador &quot;NÃO&quot;. Ex: pesquisar chamados que obrigatoriamente tenham as tags &quot;treinamento&quot; E &quot;desenvolvimento&quot; mas NÃO tenham a tag &quot;suporte&quot;;</p>
+</li>
+<li><p>No painel de controle foi adicionado a nuvem de tags do mês corrente;</p>
+</li>
+<li><p>Foi criado um relatório específico para gerar nuvem de tags por período;</p>
+</li>
+</ul>
+<h4 id="40_gerencia-de-áreas">Gerencia de áreas</h4>
+<ul>
+<li><p>Agora é possível permitir que usuários de nível somente-abertura possam ver a fila de chamados da sua área (de outros usuários da mesma área);</p>
+</li>
+<li><p>Adicionado uma nova opção no menu Home: &quot;Minha Área&quot; com as listagems de chamados de outros usuários agrupados pela área que o operador logado for gerente. Essa opção também está disponível para usuários com nível de operação e administração mesmo que não sejam gerentes da área;</p>
+</li>
+<li><p>Usuários de nível somente abertura e operadores, quando gerentes, podem acessar a listagem de usuários sob sua gerência, bem como realizar alterações limitadas em seus perfis;</p>
+</li>
+<li><p>Usuários podem ser definidos como gerentes de área por meio de edição em seu perfil ou diretamente nas configurações das áreas de atendimento;</p>
+</li>
+</ul>
+<h4 id="40_formulário-para-abertura-de-chamados-sem-autenticação">Formulário para abertura de chamados sem autenticação</h4>
+<ul>
+<li><p>Agora é possível disponibilizar um formulário de abertura de chamados para usuários não cadastrados;</p>
+</li>
+<li><p>O formulário utiliza o perfil de tela de abertura para definição dos campos a serem exibidos (com limitações específicas em função do contexto) e sistema de captcha para evitar bots e spams;</p>
+</li>
+</ul>
+<hr>
+<h3 id="40_importante---mudanças-estruturais">IMPORTANTE - Mudanças estruturais</h3>
+<h4 id="40_relação-entre-áreas-de-atendimento-e-tipos-de-problemas">Relação entre áreas de atendimento e tipos de problemas</h4>
+<ul>
+<li><p>Mudança estrutural no relacionamento entre as tabelas de áreas de atendimento e tipos de problemas: antes era 1xN, agora: NxN</p>
+</li>
+<li><p>Na prática, antes, para que um tipo de problema existisse especificamente apenas para algumas áreas de atendimento (mas não para todas), o sistema replicava o cadastro, gerando um ID diferente mas mantendo a mesma nomenclatura. Agora, apenas um ID é mantido, e a associação com mais áreas não geram duplicidades.</p>
+</li>
+<li><p>Para possibilitar essa mudança sem a perda de informações de instalações com versões anteriores, foi criado um mecanismo assistente que orienta sobre o procedimento necessário e então permite a atualização. O procedimento só é necessário para atualizações;</p>
+</li>
+</ul>
+<h4 id="40_mudança-na-criptografia-de-armazenamento-de-senhas">Mudança na criptografia de armazenamento de senhas</h4>
+<ul>
+<li><p>Antes a senha era diretamente armazenada com o algoritmo MD5. Agora é armazenado apenas o Hash com o algoritmo Bcryp.</p>
+</li>
+<li><p>A atualização é transparente para os usuários e não tem efeitos colaterais;</p>
+</li>
+</ul>
+<hr>
+<h3 id="40_módulo-de-ocorrências">Módulo de Ocorrências</h3>
+<ul>
+<li><p>Comportamento modificado: antes, se um operador qualquer adicionasse uma informação a um chamado, automaticamente esse operador ficava como sendo o &quot;Responsável&quot; pelo chamado, mesmo que o chamado já estivesse na fila de outro operador. Agora, uma vez que o chamado já esteja na fila direta de algum operador, ele só mudará de fila se for expressamente selecionado um novo técnico responsável para ele;</p>
+</li>
+<li><p>Chamados encerrados agora não permitem que o usuário solicitante adicione novas informações;</p>
+</li>
+<li><p>Reabertura de chamados: Agora apenas solicitante ou responsável direto pelo chamado podem reabri-lo (dentro do prazo configurado);</p>
+</li>
+<li><p>Reabertura de chamados: Agora é necessário informar uma justificativa para a &quot;reabertura&quot; do chamado, assim como optar por enviar e-mail para área e/ou usuário;</p>
+</li>
+<li><p>Painel de Controle: Criado filtro de áreas. Além de poder selecionar as áreas de atendimento, também é possível definir se a consulta considerará as áreas selecionadas como sendo a área solicitante do chamado ou a área responsável pelo atendimento (origem ou destino dos chamados); As áreas passíveis de seleção estão limitadas às áreas para às quais o operador logado faz parte, de acordo com a configuração de isolamento de visibilidade;</p>
+</li>
+<li><p>Painel de Controle: Mais cards agora disponibilizam listagem de ocorrências (ao clicar na informação do card);</p>
+</li>
+<li><p>Tela de detalhes das ocorrências: agora, ao clicar em &quot;Atender&quot;, a janela que abre já solicita o preenchimento do assentamento além de dar a opção de envio de email para a área e para o solicitante;</p>
+</li>
+<li><p>Tela de detalhes das ocorrências: agora, ao clicar em &quot;Agendar&quot;, a janela que abre já solicita o preenchimento do assentamento além de dar a opção de envio de email;</p>
+</li>
+<li><p>Tela de detalhes das ocorrências: Nova informação exibida: Área Solicitante;</p>
+</li>
+<li><p>Adicionada a coluna &quot;Área Solicitante&quot; (visível por padrão) no retorno das consultas do filtro avançado.</p>
+</li>
+<li><p>Nas listagens de filas: agora é exibido um popup com a descrição completa do chamado, sem a necessidade de clique.</p>
+</li>
+<li><p>Nas listagens de filas: indicadores visuais sobre a interação com o chamado com popovers informando o assentamento mais recente, autor e data da ação;</p>
+</li>
+<li><p>Na fila geral: se o tipo de problema estiver vazio, aparecerá o badge &quot;pendente;</p>
+</li>
+<li><p>Chamados com até 10 minutos de vida, aparecerão com um badge de &quot;Novo&quot; na fila de atendimento;</p>
+</li>
+<li><p>No menu &quot;Home :: Meus Chamados&quot; - Adicionada guia/seção: &quot;Pendentes para mim&quot;, referente aos chamados diretamente pendentes para o operador logado;</p>
+</li>
+<li><p>No filtro avançado, não é mais permitido consultas sem nenhum critério de filtro (É preciso definir ao menos um critério em qualquer dos campos oficiais). Essa ação visa evitar consultas que requerem muito processamento em função de bases de dados muito grandes;</p>
+</li>
+<li><p>No Encaminhamento de chamados, antes só era possível selecionar os usuários que tinham a área destino do chamado como sendo a área primária em sua conta - agora também é possível selecionar usuários que possuem a área destino do chamado como secundária em sua conta;</p>
+</li>
+<li><p>Agora é possível agendar chamados para o dia corrente (em horário futuro);</p>
+</li>
+<li><p>Na área de detalhes das ocorrências, agora a prioridade vem formatada com o respectivo destaque (configurado na área de prioridades de atendimento);</p>
+</li>
+<li><p>Novo campo: Canal da solicitação;</p>
+</li>
+<li><p>Mural de avisos: agora é possível definir um aviso como recorrente para re-exibição diária;</p>
+</li>
+<li><p>Mural de avisos: agora, administradores podem definir avisos para serem exibidos à áreas solicitantes (de nível somente abertura);</p>
+</li>
+<li><p>Mural de avisos: nas notificações de avisos do mural, adicionada a data da postagem.</p>
+</li>
+</ul>
+<hr>
+<h3 id="40_módulo-de-inventário">Módulo de Inventário</h3>
+<ul>
+<li><p>No retorno do filtro avançado foi adicionada a coluna &quot;Valor&quot;;</p>
+</li>
+<li><p>Agora, no cadastro de fabricantes, as opções de definição Hardware e Software vêm preenchidas;</p>
+</li>
+</ul>
+<hr>
+<h3 id="40_módulo-de-administração">Módulo de Administração</h3>
+<ul>
+<li><p>Área para habilitar e configurar a abertura de chamados por e-mail (requer configuração no agendador de tarefas do sistema: cron | agendador de tarefas);</p>
+</li>
+<li><p>API: Área destinada a desenvolvedores: opção para registro e gerenciamento de aplicações a serem integradas ao sistema;</p>
+</li>
+<li><p>Mecanismo para possibilitar a utilização de filas de e-mails ao invés de realizar o processamento de envio no mesmo momento das respectivas ações no sistema (requer configuração no agendador de tarefas do sistema: cron | agendador de tarefas);</p>
+</li>
+<li><p>Agora é possível testar se as configurações para envio de e-mail estão funcionando diretamente na tela de definição das configurações;</p>
+</li>
+<li><p>Agora é possível definir que usuários operadores não tratem os chamados abertos por eles mesmos; Nesse caso, usuários de nível operador terão acesso de nível somente-abertura aos chamados abertos por eles mesmos;</p>
+</li>
+<li><p>Definição de prazo para reabertura de chamados;</p>
+</li>
+<li><p>Nas configurações básicas, foi removida a configuração de definição dos rótulos referentes às categorias para tipos de problemas. Agora essa opção pode ser acessada diretamente por meio das configurações dos tipos de problemas.</p>
+</li>
+<li><p>Configuração criada para definir se campos customizados que não foram utilizados na tela de abertura poderão aparecer nas telas de edição e encerramento: Ou seja, com essa configuração, é possível que as telas de edição e encerramento só exibam os campos extras que já estão com informações para o chamado;</p>
+</li>
+<li><p>Área para cadastro e configuração de campos personalizados;</p>
+</li>
+<li><p>Áreas de atendimento: adicionada a coluna para redirecionamento aos respectivos tipos de problemas;</p>
+</li>
+<li><p>Áreas de atendimento: adiciona a coluna informando os respectivos gerentes;</p>
+</li>
+<li><p>Áreas de atendimento: é possível definir gerentes diretamente no processo de edição das informações da área;</p>
+</li>
+<li><p>Área para cadastro de rótulos/tags;</p>
+</li>
+<li><p>Área para habilitar e configurar formulário para abertura de chamados sem autenticação;</p>
+</li>
+<li><p>Tipos de Status: nomenclatura ajustada para os paineis: fila aberta (antes é painel principal) e fila direta (antes era painel superior).</p>
+</li>
+<li><p>Tipos de Status: status com painel oculto, obrigatoriamente ficarão marcados com parada de relógio;</p>
+</li>
+<li><p>Tipos de Problemas: agora é possível vincular múltiplas áreas de atendimento a um mesmo tipo de problema sem replicação de IDs;</p>
+</li>
+<li><p>Tipos de Problemas: agora é possível adicionar exceções para que tipos de problemas que não estejam vinculados a nenhum área (aparecendo para todas) possam ficar ocultos para áreas específicas;</p>
+</li>
+<li><p>Tipos de problemas: na listagem, agora é possível saber as áreas vinculadas à cada tipo de problema;</p>
+</li>
+<li><p>Tipos de problemas: agora é possível gerir suas categorias sem recarregar a tela, mantendo as informações já digitadas;</p>
+</li>
+<li><p>Tipos de problemas: agora é possível desabilitar tipos de problemas no sistema;</p>
+</li>
+<li><p>Perfis de tela de abertura: agora é possível definir a obrigatoriedade de preenchimento de cada campo;</p>
+</li>
+<li><p>Perfis de tela de abertura: agora já na listagem é possível saber que campos estão habilitados (inclusive campos personalizados);</p>
+</li>
+<li><p>Perfis de tela de abertura: agora é possível ocultar o campo de descrição, desde que pelo menos um campo esteja habilitado para o perfil;</p>
+</li>
+<li><p>Nova opção para definição de obrigatoriamente de preenchimento dos campos das ocorrências nas telas de edição e encerramento. Para os campos na tela de abertura, as definições são realizadas diretamente em cada perfil de tela.</p>
+</li>
+<li><p>Nova área para criação e configuração de canais de solicitação;</p>
+</li>
+<li><p>Melhorias nas opções de configuração dos rótulos para prioridades de atendimento. Agora é possível definir a cor da fonte, facilitando o ajuste do melhor contraste entre a cor da fonte e a cor de fundo para os badges.</p>
+</li>
+<li><p>Agora a seleção de idioma apresenta para seleção o nome do idioma (amigavelmente) e não o arquivo correspondente;</p>
+</li>
+</ul>
+<hr>
+<h3 id="40_diversos">Diversos</h3>
+<ul>
+<li><p>Tela de login redesenhada: com opções para recuperação de senha e memorização do usuário além de controle de quantidade de tentativas mal sucedidas de login;</p>
+<ul>
+<li>A saber: as opções para alteração de senha ou recuperação de senha só estarão disponíveis caso o tipo de autenticação esteja configurado para base local;</li>
+</ul>
+</li>
+<li><p>Nome de usuário: agora o sistema aceita que seja no formato de endereço de e-mail;</p>
+</li>
+<li><p>Acesso direto às informações do perfil de usuário, agrupando as opções de alteração de senha e definição de idioma;</p>
+</li>
+<li><p>Usuários administradores podem navegar com nível de operador (opção acessível via tela do perfil do usuário);</p>
+</li>
+<li><p>Agora, com a URL global dos chamados, não é mais necessário estar autenticado para acessar as informações do chamado (apenas leitura);</p>
+</li>
+<li><p>Agora, nos relatórios e formulários de consulta, sempre que existir a definição de período entre duas datas, os campos estarão sincronizados: Ex: a segunda data só poderá ser selecionada a partir do valor da primeira data;</p>
+</li>
+<li><p>Ajustes diversos: mudanças de nomenclaturas e reposicionamento de colunas de informações em diversas listagens do sistema.</p>
+</li>
+</ul>
+<hr>
+<h3 id="40_bugs-corrigidos-e-ajustes">Bugs corrigidos e ajustes</h3>
+<ul>
+<li><p>No painel de controle, caso não existissem chamados em aberto no sistema, os cards ficavam zerados;</p>
+</li>
+<li><p>Em qualquer dos formulários que permitem o upload de arquivos, caso fosse deixando algum campo extra de upload sem seleção de arquivo (clicando no sinal de &quot;+&quot;) o sistema retornava que o tipo de arquivo não era permitido;</p>
+</li>
+<li><p>Na tela de login, quando o usuário clicava em cadastro para abertura de chamados e cancelava, as mensagens de erro caso houvesse tentativa mal sucedida de login, não eram exibidas.</p>
+</li>
+<li><p>Nas ocorrências: No retorno do filtro avançado, após clicar para ver os detalhes de qualquer dos resultados o filtro deixava de funcionar para novas buscas;</p>
+</li>
+<li><p>Nas ocorrências: Quando a descrição da ocorrência possuia formatação ocasionava a quebra de layout nas listagens onde a exibição da descrição era truncada;</p>
+</li>
+<li><p>Nas ocorrências: Para usuários de nível somente-abertura não estava sendo possível ter acesso aos roteiros de atendimento relacionados aos seus chamados;</p>
+</li>
+<li><p>No inventário: ao alterar a etiqueta, chamados relacionados e arquivos diretamente relacionados perdiam o vínculo;</p>
+</li>
+<li><p>No inventário: o sistema permitia a inclusão de etiquetas com espaços para equipamentos e componentes avulsos;</p>
+</li>
+<li><p>No inventário: Não era possível a seleção de softwares padrão quando não existia ainda nenhum software padrão definido;</p>
+</li>
+<li><p>No inventário: No retorno do filtro avançado de equipamentos, após clicar para ver os detalhes de qualquer dos resultados o filtro deixava de funcionar para novas buscas;</p>
+</li>
+<li><p>No inventário: Na edição das informações de inventário, o campo do centro de custos não estava trazendo selecionado o centro associado;</p>
+</li>
+<li><p>No inventário: vários relatórios retornavam com legendas null nos gráficos (na versão 3.3);</p>
+</li>
+<li><p>Ajustes da formatação e quebras de linha para as mensagens enviadas por e-mail. Em alguns casos havia um espaçamento excessivo entre as linhas das mensagens. Em outros casos, todas as linhas vinham emendadas.</p>
+</li>
+<li><p>Na tela de detalhes das ocorrências, ao abrir os detalhes dos e-mails enviados, a data de envio não era exibida corretamente.</p>
+</li>
+<li><p>Na administração de Prioridades de atendimento não era possível a definição de prioridade padrão;</p>
+</li>
+</ul>
+<hr>
+<h3 id="40_questões-conhecidas">Questões conhecidas</h3>
+<ul>
+<li><p>Campos customizados não gravam histórico de modificações;</p>
+</li>
+<li><p>Na API de integração, não é possível enviar arquivos como anexos na criação e também não é possível obter os anexos existentes via o método de leitura;</p>
+</li>
+<li><p>A abertura de chamados por e-mail não suporta a inclusão de anexos;</p>
+</li>
+<li><p>O módulo de inventário será foco de desenvolvimento para as atualizações após o lançamento da versão 4.0;</p>
+</li>
+</ul>
+<hr>
+<br/><br/>
+
+
+<h1>OcoMon 3.3 <small>(Versão anterior: 3.2)</small></h1>
+<h4>Lançamento: Abril de 2021</h4>
+<br>
+<h3>Módulo de Ocorrências</h3>
+<ul>
+<li>
+<p>Ao tentar agendar um chamado já aberto, se a data informada não for uma data futura ou simplesmente não informada, agora há uma mensagem de retorno. Antes o sistema apenas não realizava o agendamento mas não informava sobre a situação.</p>
+</li>
+<li>
+<p>Agora as opções para envio de e-mails (abertura, edição, encerramento, agendamento e a opção de envio via a tela de detalhes das ocorrências) não serão exibidas caso o sistema esteja configurado para não enviar e-mails (opção nova na área de administração).</p>
+</li>
+<li>
+<p>Na tela de abertura de chamados, a consulta sobre a configuração do equipamento (se estiver habilitada para o perfil e a área tiver permissão para o módulo de inventário), também trará resultado caso a etiqueta fornecida seja de um componente avulso;</p>
+</li>
+<li>
+<p>Na tela de detalhes da ocorrência, agora a data de agendamento é exibida juntamente com o respectivo horário (antes era exibida apenas a data).</p>
+</li>
+</ul>
+<br/>
+<h3>Módulo de Inventário</h3>
+<ul>
+<li>
+<p>Agora na tela inicial [Início] também é apresentado o resumo (com listagem e gráfico) dos componentes avulsos cadastrados;</p>
+</li>
+<li>
+<p>No cadastro de componentes avulsos foram criados dois novos campos (para alinhar com o cadastro de equipamentos): tipo de assistencia e tipo de garantia;</p>
+</li>
+<li>
+<p>No cadastro de componentes avulsos, agora é possível cadastrar um novo modelo para o componente sem precisar sair da tela de cadastro do componente;</p>
+</li>
+<li>
+<p>Na listagem de componentes avulsos foi adicionada a coluna para exibir a etiqueta do componente;</p>
+</li>
+<li>
+<p>Na consulta rápida, agora o sistema retorna diretamente a tela de detalhes do registro pesquisado. A etiqueta fornecida pode ser tanto de um equipamento quanto de um componente avulso;</p>
+</li>
+<li>
+<p><strong>IMPORTANTE:</strong> Até a versão 3.2, no cadastro de <strong>modelos de componentes</strong>, a informação de fabricante era textual (campo de texto) e não buscava da mesma base de fabricantes dos equipamentos. Essa característica foi alterada visando futuras melhorias no sistema de inventário e portanto, a partir dessa atualização, os usuários deverão atualizar manualmente os fabricantes da sua base de <strong>modelos de componentes avulsos</strong>. As informações antigas sobre os fabricantes aparecerão incorporadas à nomenclatura do modelo do componente até serem removidas manualmente.</p>
+<ul>
+<li>
+<p>Como proceder para atualizar os fabricantes da base de modelos de componentes avulsos:</p>
+<ol>
+<li>
+<p>Edite o modelo do componente [Inventário::Hardware::Modelos de componentes] e selecione o fabricante na listagem de fabricantes (caso o fabricante não exista será necessário primeiro cadastrá-lo);</p>
+</li>
+<li>
+<p>Remova o nome do fabricante que estará sendo exibido no campo destinado ao modelo.</p>
+</li>
+</ol>
+<ul>
+<li><strong>OBS:</strong> Também é possível realizar a atualização de forma automatizada. Sinta-se livre para implementar sua automação ou consulte-nos sobre esse serviço.</li>
+</ul>
+</li>
+</ul>
+</li>
+<br/><li>
+Nova opção de filtro avançado para busca de componentes avulsos.
+<ul>
+<li>Destaque: buscar componentes vinculados ou não vinculados a equipamentos;</li>
+</ul>
+</li>
+</ul>
+<br/>
+<h3>Módulo de Administração</h3>
+<ul>
+<li>Opção para desabilitar o envio de emails pelo sistema;</li>
+</ul>
+<br/>
+<h3>Diversos</h3>
+<ul>
+<li>
+<p>A partir dessa versão, <strong>não é mais necessário</strong> remover a diretiva &quot;ONLY_FULL_GROUP_BY&quot; do sql_mode;</p>
+</li>
+<li>
+<p>Ajustes no sistema de envio de e-mails para os casos de não utilização de smtp;</p>
+</li>
+<li>
+<p>Adicionado o arquivo de Idioma para Espanhol (contribuição do Olivam Moraes <a href="olivam.cmoraes@gmail.com">olivam.cmoraes@gmail.com</a>)</p>
+</li>
+<li>
+<p>Atualização da bilioteca jQuery (3.6)</p>
+</li>
+</ul>
+<br/>
+<h3>Bugs corrigidos e ajustes</h3>
+<ul>
+<li>
+<p>Inventário: No cadastro de equipamento, caso fosse também cadastrado o modelo do equipamento pelo mesmo formulário, retornava erro de formulário já enviado;</p>
+</li>
+<li>
+<p>Inventário: O sistema não conseguia gravar o log de alteração de componentes para situações onde o componente era vazio antes da alteração.</p>
+</li>
+<li>
+<p>Inventário: Havia um bug no relatório de equipamentos por situação que não exibia alguns equipamentos se estes não tivessem HDD.</p>
+</li>
+<li>
+<p>Inventário: No relatório de vencimento das garantias de equipamentos, a listagem estava com a data correta mas o gráfico apresentava as datas com um mês de diferença.</p>
+</li>
+<li>
+<p>Inventário: Na consulta de garantia para componente, retornava erro caso o mesmo não tivesse as informações de data de compra e período de garantia.</p>
+</li>
+</ul>
+<hr>
+
+<h1 id="ocomon-3-2-vers-o-anterior-3-1-1-">OcoMon 3.2 <small>(versão anterior: 3.1.1)</small></h1>
+<h4>
+	Lançamento: Março de 2021
+</h4><br/>
+<h3 id="m-dulo-de-ocorr-ncias">Módulo de Ocorrências</h3>
+<ul>
+<li><p>Fila de Chamados: Agora, nos cards do topo, ao clicar em seu valor, é exibida a listagem de chamados correspondentes;</p>
+</li>
+<li><p>Painel de Controle: Agora, nos cards do topo, ao clicar em seu valor, é exibida a listagem de chamados correspondentes;</p>
+</li>
+<li><p>No retorno do filtro avançado, agora a exibição dos critérios de pesquisa formata as datas pesquisadas para o padrão brasileiro;</p>
+</li>
+<li><p>Na tela de detalhes da ocorrência, ao passar o mouse sobre a área de atendimento, são exibidas as informações da jornada de trabalho;</p>
+</li>
+<li><p>Na listagem de assentamentos da ocorrência, agora há um destaque para identificar qual foi a primeira resposta do chamado;</p>
+</li>
+<li>Melhoria da exibição da &quot;Pilha de Status&quot; do chamado (acessível por meio da opção SLA no menu da ocorrência):
+<ul>
+<li>Agora é possível saber quanto tempo o chamado esteve em cada status. Tanto o tempo absoluto quanto o tempo filtrado.</li>
+</ul>
+</li><br/>
+<li><p>Na abertura de chamados, na seleção de operador para encaminhamento da ocorrência, agora é possível saber quantos chamados já estão em tratativa pelos operadores. Dessa forma, possibilita um maior balanceamento no volume de chamados encaminhados para cada um dos operadores.</p>
+</li>
+</ul>
+<h3 id="bugs-corrigidos-1">Bugs corrigidos</h3>
+<ul>
+<li><p>Havia casos em que os e-mails enviados eram exibidos com problemas na conversão de caracteres de acentuação.</p>
+</li>
+<li><p>Tratamento de erro para os casos de consulta de garantia para um equipamento que não tiver informações de data de compra ou período de duração da garantia.</p>
+</li>
+<li><p>A busca por soluções não estava funcionando.</p>
+</li>
+</ul>
+<hr>
+
+<h1 id="ocomon-3-1-1-vers-o-anterior-3-1-">OcoMon 3.1.1 <small>(versão anterior: 3.1)</small></h1>
+<h3 id="bugs-corrigidos">Bugs corrigidos</h3><br/>
+<ul>
+<li>O cálculo de tempo de resposta não estava funcionando adequadamente em alguns casos:<br/><br/>
+<ul>
+<li>quando o chamado era agendado na edição e ainda não tinha recebido a primeira resposta;</li>
+<li>quando a primeira resposta era marcada apenas após várias mudanças de status;</li>
+<li>e em alguns outros casos mais específicos.</li><br/>
+</ul>
+</li>
+<li><p>No encaminhamento de chamados durante o processo de abertura, o envio de notificação (e-mail) para o técnico selecionado não estava funcionando;</p>
+</li>
+<li><p>Corrigido o cálculo para licenças de softwares disponíveis no menu de softwares e softwares padrão;</p>
+</li>
+<li><p>Dashboard: o gráfico &quot;Quadro Geral do mês atual&quot; não era exibido caso alguma das áreas não possuissem dados;</p>
+</li>
+<li><p>Alterado a cor do badge informativo sobre os critérios dos filtros avançados (ocorrências e inventário);</p>
+</li>
+</ul>
+<hr>
+<h1 id="ocomon-3-1-vers-o-anterior-3-0-">OcoMon 3.1 <small>(versão anterior: 3.0)</small></h1>
+<h3 id="modifica-es-gerais">Modificações gerais</h3>
+<ul>
+<li>Adicionado o arquivo de idiomas em Inglês</li>
+</ul>
+<h3>Módulo de Ocorrências</h3>
+<ul>
+<li>Agora é possível isolar a visibilidade entre áreas de atendimento. Isso é válido para o Filtro avançado, Relatórios e Painel de Controle.
+</li>
+<li><p>Ajustes na impressão de chamados</p>
+</li>
+</ul>
+<h3 id="m-dulo-de-invent-rio">Módulo de Inventário</h3>
+<ul>
+<li>Ajustes na geração de termos de responsabilidade (Formulário de trânsito e Termo de compromisso)</li>
+</ul>
+<h3 id="m-dulo-de-administra-o">Módulo de Administração</h3>
+<ul>
+<li>Adicionada a opção &quot;Visibilidade entre áreas&quot;.<ul>
+<li>Ativando essa opção, usuários operadores terão retorno apenas de chamados vinculados às suas próprias áreas quando utilizarem o Filtro avançado, Relatórios e Painel de Controle.</li>
+</ul>
+</li>
+</ul>
+<h3>Bugs corrigidos</h3>
+<ul>
+<li>Algumas entradas no arquivo de idiomas estavam faltando.</li>
+</ul>
+<hr>
+<h1>OcoMon 3.0rc1, 3.0rc2, 3.0rc3 e 3.0 <small>(versão anterior: 2.0)</small></h1>
+<h3>Modificações gerais</h3>
+<ul>
+<li>Front-end reescrito
+<ul>
+<li>Novo menu de navegação</li>
+<li>Bootstrap 4.5</li>
+<li>Font-awesome</li>
+<li>Datatables</li>
+<li>Responsividade</li>
+</ul><br/>
+</li>
+<li>Utilização de gráficos ilustrativos com a bibilioteca ChartJS
+</li>
+<li>Utilização do PDO para conexão com o banco
+</li>
+<br/><li>Nova classe para cálculo de tempo válido
+<ul>
+<li>A principal diferença para o modelo da nova classe e a classe antiga é que a classe antiga somava todo o período integralmente e descontava os tempos inválidos só no final do período, ou seja, só era possível saber o tempo filtrado atualizado do chamado após o mesmo estar encerrado no sistema. A nova classe trabalha com períodos de tempo, somando cada período em tempo real de acordo com o status da ocorrência e com a jornada de trabalho, mantendo o tempo total atualizado independentemente de quando acontece a parada.</li>
+</ul><br/>
+</li>
+<br/><li>Paradas de relógio
+<ul>
+<li>Em função do status do chamado</li>
+<li>Em função dos horários não cobertos pela jornada de trabalho associada ao chamado</li>
+</ul>
+</li><br/>
+<li>Melhor controle sobre os SLAs
+</li>
+<li>Melhorias no sistema de login
+</li>
+<li>Maior controle sobre acesso aos módulos (<strong>3.0</strong>)
+</li>
+<br/><li>Muitas melhorias internas (onde quase ninguém nota)
+<ul>
+<li>CSRF</li>
+<li>Melhor tratamento dos inputs</li>
+<li>Melhor processamento das informações</li>
+<li>Limpeza e otimização dos códigos</li>
+<li>Otimização do arquivo de idiomas (remoção das chaves obsoletas) (<strong>3.0</strong>)</li>
+<li>Refatoração</li>
+</ul>
+</li><br/>
+<li>Melhor experiência de uso
+<ul>
+<li>Melhor sistema de mensagens de retorno para o usuário</li>
+<li>Melhor navegabilidade</li>
+<li>Melhorias em consistências em diversos formulários</li>
+</ul>
+</li><br/>
+<li><p><strong>Importante</strong></p>
+<ul>
+<li>O campo de etiqueta, agora permite a utilização de caracteres alfanuméricos.</li>
+<li>Mudanças de diversas nomenclaturas para serem mais claras sobre seu significado e função</li>
+<li>Reorganização da disposição dos itens do menu</li>
+</ul>
+</li><br/>
+</ul>
+<h3>Módulo de Ocorrências</h3>
+<ul>
+<br/><li>Sistema avançado de filtros
+<ul>
+<li>Múltiplas seleções</li>
+<li>Diversas combinações possíveis</li>
+<li>Visibilidade de colunas configurável</li>
+<li>Reorganização das colunas</li>
+<li>Exportação em diversos formatos<ul>
+<li>PDF</li>
+<li>Excel</li>
+<li>CSV</li>
+<li>Opção de impressão</li>
+</ul>
+</li>
+</ul>
+</li><br/>
+<li>Novo sistema de mural de avisos
+<ul>
+<li>Agora os avisos aparecem como notificações nas telas de filas</li>
+<li>Controle de data de validade para os avisos</li>
+<li>Controle para exibir apenas uma vez para cada usuário destino</li>
+</ul>
+</li><br/>
+<li>Melhorias no sistema de upload de arquivos
+</li>
+<br/><li>Abertura de chamados
+<ul>
+<li>auto completar para o nome de contato com base nos chamados já existentes para a área do operador</li>
+<li>Novo campo: email de contato</li>
+<li>Agora é possível enviar e-mails de forma automática para os usuários mesmo quando o chamado tiver sido aberto por um operador técnico</li>
+<li>Nova opção de impressão da ocorrência</li>
+</ul>
+</li><br/>
+<li>Dashboard completo para o módulo de ocorrências
+<ul>
+<li>Sistema de cards informativos</li>
+<li>Gráficos estatísticos</li>
+</ul>
+</li><br/>
+<li>Registro de modificações dos chamados
+</li>
+<br/><li>Opção específica na tela de detalhes das Ocorrências para agendamento do chamado
+</li>
+<li><p>Nova opção para informações sobre o SLA na tela de detalhes das Ocorrências</p>
+</li>
+<li>Melhoria no layout de impressão de ocorrências
+</li>
+<li>Melhorias na função de roteiros de atendimento (antigo scripts de atendimento)
+</li>
+<li>Função de permitir inserção de comentários ao chamado pelo usuário de nível somente-abertura (usuário final) após o chamado já estar aberto.
+</li>
+<li>Agora é possível ao usuário final adicionar arquivos em chamados já abertos no sistema (<strong>3.0rc2</strong>)
+</li>
+<li>Melhorias significativas nos relatórios do módulo de ocorrências
+</li>
+<li>Na tela de detalhes das ocorrências, a listagem de subchamados agora exibe também o chamado pai (quando existir) (<strong>3.0</strong>)
+</li>
+<li>Agora, ao abrir um subchamado, é adicionado um assentamento também no chamado pai (<strong>3.0</strong>)
+</li>
+<li>Agora, ao remover um vínculo com chamados relacionados (pai e/ou filho) todos os chamados envolvidos também recebem assentamentos automáticos (<strong>3.0</strong>)
+</li>
+</ul>
+<h3>Módulo de Administração</h3>
+<ul>
+<li>Perfis de Jornadas de Trabalho
+</li>
+<br/><li>Nova opção de configuração para tolerância para SLAs
+<ul>
+<li>indica quanto tempo (em percentual) após o vencimento do SLA será considerado indicador intermediário antes de ser considerado estourado.</li>
+</ul>
+</li><br/>
+<li>Melhoria no sistema de seleção de campos nos perfis de tela de abertura
+</li>
+<li>Na listagem de perfis de tela de abertura, agora são informadas as áreas em cada perfil está sendo aplicado
+</li>
+<li>Na listagem das áreas de atendimento, agora também é informado o perfil de jornada associado e também os módulos de acesso
+</li>
+<li>Agora todas as configurações relacionadas às áreas de atendimento estão integradas em apenas uma área de configuração
+</li>
+<li>Agora cada Status pode ser configurado quanto a gerar parada de relógio ou não
+</li>
+<li>Registro da data e horário do último login do usuário
+</li>
+<li>Placeholder para sugestão de formatação da máscara de data nas configurações básicas (<strong>3.0rc2</strong>)
+</li>
+<li>Removidos diversos itens de inventário - Agora estão diretamente na área de inventário (<strong>3.0rc3</strong>)
+</li>
+<li>Adicionada a opção de configurar os textos para formulário de trânsito e termo de compromisso para equipamentos (<strong>3.0</strong>)
+</li>
+<li>Na listagem de departamentos, na coluna do nível de resposta, agora é exibido o tempo de resposta associado (<strong>3.0</strong>)
+</li>
+</ul>
+<h3>Módulo de Inventário</h3>
+<ul>
+<li>Módulo reescrito para se alinhar ao novo padrão visual do sistema (<strong>3.0rc3</strong>)
+</li>
+<li>Re-organização do menu de inventário (itens que estavam no menu de administração agora estão diretamente no menu de inventário) (<strong>3.0rc3</strong>).
+</li>
+<li>Agora, ao vincular um componente avulso a um equipamento, ele assume o departamento (localização) do equipamento (<strong>3.0rc2</strong>)
+</li>
+<br/><li>Adicionados ao menu de inventário (<strong>3.0rc2</strong>):
+<ul>
+<li>Modelos de Equipamentos</li>
+<li>Modelos de componentes</li>
+<li>componentes Avulsos</li>
+</ul>
+</li><br/>
+<li>Máscara de formatação de moeda para o cadastro e edição de componentes avulsos (<strong>3.0rc2</strong>).
+</li>
+<li>A área de estatísticas e relatórios recebeu melhorias. Algumas opções foram removidas. (<strong>3.0rc3</strong>).
+</li>
+<li>Na tela de detalhes do equipamento, agora há opções para geração de formulário de trânsito e termo de compromisso (<strong>3.0</strong>)
+</li>
+<li>Ao alterar a localização de um equipamento, a localização também é automaticamente alterada para todos os seus componentes avulsos (<strong>3.0</strong>)
+</li>
+<li>Na listagem de equipamentos, agora há destaque para equipamentos que tenham situação operacional configurada para ser destacada (<strong>3.0</strong>)
+</li>
+<li>No retorno do filtro avançado para equipamentos, foi adicionado a possibilidade de exibir as colunas com os componentes de configuração do equipamento (<strong>3.0</strong>)
+</li>
+</ul>
+<h3>Bugs corrigidos</h3>
+<ul>
+<li>Resolvido o bug que fazia com a tela de login aparecesse no painel interno do sistema após o tempo de sessão estourar (<strong>3.0rc3</strong>)
+</li>
+<li>Resolvida a consulta por etiqueta quando o valor informado é alfanumérico (inventário) - (<strong>3.0rc3</strong>)
+</li>
+<li>Resolvido o envio de e-mails sobre vencimentos das garantias de equipamentos (<strong>3.0</strong>)
+</li>
+<li>Ao alterar os dados de identificação de um equipamento (etiqueta e/ou unidade) agora o mesmo não perde a referência com seus componentes avulsos (<strong>3.0</strong>)
+</li>
+<li>Corrigida a exclusão de equipamentos (permitida apenas para administradores)
+</li>
+<li>Corrigido o bug da versão (<strong>3.0rc3</strong>) que impedia cadastro, edição e exclusão de tipos de equipamentos e tipos de componentes (<strong>3.0</strong>)
+</li>
+<li>Diversos ajustes menores e melhorias internas
+</li>
+</ul>
+<hr>
+<h1 id="itens-removidos-de-vers-es-anteriores-existentes-at-a-vers-o-2-0-">Itens removidos de versões anteriores (existentes até a versão 2.0)</h1>
+<ul>
+<li>Replicação de chamados</li>
+<li>Personalização da aparência e criação de temas via interface do sistema
+</li>
+<br/><li>Tempo de documentação
+<ul>
+<li>Função muito onerosa e de pouca utilidade</li>
+</ul>
+</li><br/>
+<li>As dependências de status não são mais utilizadas para cálculo de tempo válido
+</li>
+<li>Não é mais possível alterar a descrição dos chamados
+</li>
+<li>Não é mais possível alterar as datas dos chamados
+</li>
+<li>Usuários administradores de áreas de atendimento agora só terão acesso extra para gerenciamento de usuários (da própria área)
+</li>
+<br/><li>Suporte para autenticação via LDAP
+<ul>
+<li>O suporte para esse tipo de autenticação já existiu em versões antigas mas com o tempo de inatividade do projeto e a falta de ambiente adequado para testes resolvi removê-lo por completo. A intenção é voltar a isso em versões futuras.</li>
+</ul>
+</li><br/>
+</ul>
+<h2 id="-importante-saber-em-caso-de-atualiza-o-"><strong>Importante saber</strong> <small>(em caso de atualização a partir da versão 2.0)</small>:</h2>
+<ul>
+<li>Os tempos de SLAs atingidos pelos chamados pré-existentes (<em>até a versão 2.0</em>) à atualização poderão sofrer mudanças pois as regras para cálculo foram modificadas;
+</li>
+<br/><li>A nova versão do OcoMon não considera mais, para fins de cálculo de SLA, os níveis de dependência configurados para cada status. Agora o que irá influenciar para desconto de tempos será a configuração dos status quanto à parada de relógio (<strong>deve ser configurado</strong>) em conjunto com a cobertura de tempo das Jornadas de Trabalho.
+</li>
+<br/><li>Chamados pré-existentes à atualização do sistema não terão contabilizados o tempo em que estiveram em cada status. Para estes, o cálculo do SLA utilizará como filtro apenas as Jornadas de trabalho associadas.
+<br/></li>
+<br/><li>As configurações de carga horária que existiam no arquivo config.inc.php não serão mais utilizadas. A partir de agora as mesmas devem ser realizadas por meio da criação de  Perfis de Jornadas de Trabalho no menu de administração em [<em>Admin :: Configurações Gerais :: Perfis de Jornada</em>] e associá-los às áreas de atendimento em [<em>Admin :: Configurações Gerais :: Áreas de Atendimento</em>]
+</li>
+<br/><li>As novas funcionalidades de parada de relógio só serão aplicadas para ações realizadas após a atualização da versão.
+</li>
+<br/><li>A máscara de formatação de data e hora sofreu mudança no formato, portanto, é necessário ajustar em [<em>Admin :: Configurações Gerais :: Configurações básicas :: Formato de data</em>]
+</li>
+<br/><li>Nesse primeiro momento apenas o idioma Português está disponível.
+</li>
+<br/><li>Algumas variáveis de ambiente foram renomeadas para se adequarem ao seu real sentido. Portanto, será necessário revisar os modelos de mensagens configurados em [<em>Admin :: Configurações Gerais :: E-mail - Mensagens padrão</em>] para atualizar as variáveis utilizadas.
+</li>
+</ul>
+<hr>
+<h3 id="fique-por-dentro">Fique por dentro</h3>
+<ul>
+<li><p>Site oficial: <a href="https://ocomon.com.br/site/">https://ocomon.com.br/site/</a></p>
+</li>
+<li><p>Instruções para instalação ou atualização: <a href="https://ocomon.com.br/site/instalacao/">https://ocomon.com.br/site/instalacao/</a></p>
+</li>
+<li><p>Requisitos: <a href="https://ocomon.com.br/site/versoes-requisitos/">https://ocomon.com.br/site/versoes-requisitos/</a></p>
+</li>
+<li><p>Twitter: <a href="https://twitter.com/OcomonOficial">https://twitter.com/OcomonOficial</a></p>
+</li>
+<li><p>Canal no Youtube: <a href="https://www.youtube.com/c/OcoMonOficial">https://www.youtube.com/c/OcoMonOficial</a></p>
+</li>
+</ul>
+<h3 id="entre-em-contato-">Entre em contato:</h3>
+<ul>
+<li>E-mail: <a href="ocomon.oficial@gmail.com">ocomon.oficial@gmail.com</a></li>
+</ul>
+<hr>
+
+
+
+
+</body></html>

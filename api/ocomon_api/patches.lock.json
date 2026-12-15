@@ -1,0 +1,37 @@
+{
+    "_hash": "40acf0d197650a8f9fb414084f4486d7520c3036fab812c55e9263b6d0ef17ac",
+    "patches": {
+        "coffeecode/datalayer": [
+            {
+                "package": "coffeecode/datalayer",
+                "description": "Injeção de configuração dinâmica do DBConfig",
+                "url": "patches/datalayer-connect-config.patch",
+                "sha256": "ca3e57d09be6ab569077887290f88b0fd514469286cefaa2c97a8bc575d81259",
+                "depth": 1,
+                "extra": {
+                    "provenance": "root"
+                }
+            },
+            {
+                "package": "coffeecode/datalayer",
+                "description": "Correção no método update",
+                "url": "patches/datalayer-crudtrait.patch",
+                "sha256": "0384ef316fd2cce619979d98758aaff8bb8e14737d1c360e52dfd01bf7a98ae4",
+                "depth": 1,
+                "extra": {
+                    "provenance": "root"
+                }
+            },
+            {
+                "package": "coffeecode/datalayer",
+                "description": "Correção no método save",
+                "url": "patches/datalayer-datalayer.patch",
+                "sha256": "957d2a067252c9db11b55319236939bc3e9911c0d698571da64b8b97bf0b13a4",
+                "depth": 1,
+                "extra": {
+                    "provenance": "root"
+                }
+            }
+        ]
+    }
+}

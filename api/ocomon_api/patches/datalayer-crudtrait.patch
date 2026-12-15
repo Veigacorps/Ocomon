@@ -1,0 +1,60 @@
+--- a/src/CrudTrait.php
++++ b/src/CrudTrait.php
+@@ -44,7 +44,7 @@
+      * @return int|null
+      * @throws PDOException
+      */
+-    protected function update(array $data, string $terms, string $params): ?int
++    protected function updateOld(array $data, string $terms, string $params): ?int
+     {
+         if ($this->timestamps) {
+             $data["updated_at"] = (new DateTime("now"))->format("Y-m-d H:i:s");
+@@ -69,6 +69,48 @@
+         }
+     }
+ 
++
++    /**
++     * @param array $data
++     * @param string $terms
++     * @param string $params
++     * @return int|null
++     * @throws PDOException
++     */
++    protected function update(array $data, string $terms, string $params): ?int
++    {
++        if ($this->timestamps) {
++            $data["updated_at"] = (new DateTime("now"))->format("Y-m-d H:i:s");
++        }
++
++        try {
++            $dateSet = [];
++            foreach ($data as $bind => $value) {
++                $dateSet[] = "{$bind} = :{$bind}";
++            }
++            $dateSet = implode(", ", $dateSet);
++            parse_str($params ?? "", $params);
++
++            $stmt = Connect::getInstance($this->database);
++            $prepare = $stmt->prepare("UPDATE {$this->entity} SET {$dateSet} WHERE {$terms}");
++            
++            // CORREÇÃO 1: Verificamos o sucesso da execução
++            if (!$prepare->execute($this->filter(array_merge($data, $params)))) {
++                return null; // ou return false, dependendo de como você quer tratar no save
++            }
++
++            return $prepare->rowCount();
++            
++        } catch (PDOException $exception) {
++            $this->fail = $exception;
++            // CORREÇÃO 2: Retornar false (ou null, desde que o save saiba lidar)
++            // Para consistência com o seu save original, vamos retornar null aqui, 
++            // mas vamos tratar corretamente no save abaixo.
++            return null; 
++        }
++    }
++
++
+     /**
+      * @param string $terms
+      * @param string|null $params
